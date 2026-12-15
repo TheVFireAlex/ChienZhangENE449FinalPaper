@@ -13,7 +13,7 @@ function make_p3_top5_states_generation_stacks()
     states = ["PA", "NJ", "TX", "IL", "FL"];
 
     catNames = {'Biomass + CCS', 'Coal + CCS', 'Gas NGCC + CCS', ...
-                'Gas (no CCS)', 'Nuclear', 'Wind', 'Solar', 'Hydro / Other'};
+                'Gas (no CCS)', 'Nuclear', 'Wind', 'Solar', 'Other'};
     G = zeros(numel(states), numel(catNames));
 
     for i = 1:numel(states)
@@ -103,7 +103,7 @@ function make_p3_top5_states_generation_stacks()
     xlim(ax2, [0, 1780]);
     xlabel(ax2, '2050 NH_3 Damages (2011 US$M/yr, Updated)', 'FontSize', 11.5, 'FontWeight', 'bold');
     title(ax2, 'B. NH_3 Damages & Mean $/t NH_3', 'FontSize', 12.5, 'FontWeight', 'bold', 'Color', colDark);
-    legend(ax2, {'Coal + gas NH_3', 'Biomass NH_3 (coal-PC factor)'}, ...
+    legend(ax2, {'Coal + gas NH_3', 'Biomass NH_3'}, ...
         'Location', 'southeast', 'Box', 'off', 'FontSize', 9.5);
     grid(ax2, 'on'); ax2.GridAlpha = 0.18; ax2.YGrid = 'off';
 

@@ -19,6 +19,8 @@ function make_p1_sensitivity_koornneef_cesar1()
 
     cesMean0  = getVal("cesar1_mean_bio0", "total_damages_B");
     cesMeanB  = getVal("cesar1_mean_bio", "total_damages_B");
+    kHighBio0 = getVal("koornneef_high_bio0", "total_damages_B");
+    kHighBio  = getVal("koornneef_high_bio", "total_damages_B");
 
     kLowAll4  = getVal("koornneef_low_all4_bio0", "total_damages_B");
     mMed0     = getVal("mcneil_med_bio0", "total_damages_B");
@@ -36,58 +38,52 @@ function make_p1_sensitivity_koornneef_cesar1()
     colAmber   = [217, 119,   6] / 255;
     colCrimson = [220,  38,  38] / 255;
     colDark    = [ 31,  41,  55] / 255;
+    colScenario = [120, 113, 108] / 255;
+    colBioShade = [0.91, 0.88, 0.82];
 
     % Panel A
     ax1 = axes(fig, 'Position', [0.062, 0.175, 0.395, 0.735]);
     hold(ax1, 'on');
 
-    cats = {'NZ Legacy', 'NZ CMP-400', 'NZ + CESAR1', ...
-            'NZ Lit. Low', 'NZ Updated', ...
-            'NZ Lit. High', 'NZ-LowCCS'};
+    cats = {'NZ Legacy', 'NZ Lit. Low', 'NZ Updated', ...
+            'NZ Lit. High', 'NZ CMP-400', 'NZ + CESAR1', 'NZ-LowCCS'};
     x = 1:numel(cats);
 
-    baseVals = [nzOld, nzCmp, cesMean0, kLowAll4, mMed0, kHighAll4, nzlowccsCmp];
-    bioAdd   = [0, 0, cesMeanB - cesMean0, 0, mMedB - mMed0, 0, 0];
+    lowBioAdd  = 0;
+    highBioAdd = kHighBio - kHighBio0;
+    baseVals = [nzOld, kLowAll4, mMed0, kHighAll4 - highBioAdd, ...
+                nzCmp, cesMean0, nzlowccsCmp];
+    bioAdd   = [0, lowBioAdd, mMedB - mMed0, highBioAdd, ...
+                0, cesMeanB - cesMean0, 0];
 
     b1 = bar(ax1, x, baseVals, 0.60, 'FaceColor', 'flat', 'EdgeColor', 'none');
-    b1.CData = [colOld; colTeal; colBlue; colAmber; colAmber; colCrimson; colGray];
+    b1.CData = [colOld; colScenario; colScenario; colScenario; ...
+                colScenario; colScenario; colGray];
 
-    % bio proxy wedge on top of Bio=0
-    for i = [3, 5]
+    for i = 2:6
         if bioAdd(i) > 0.001
             rectangle(ax1, 'Position', [x(i)-0.30, baseVals(i), 0.60, bioAdd(i)], ...
-                'FaceColor', [1, 0.88, 0.78], 'EdgeColor', colCrimson, 'LineWidth', 1.2);
+                'FaceColor', colBioShade, 'EdgeColor', colScenario, 'LineWidth', 1.2);
         end
     end
 
     yline(ax1, referenceTotal, '--', 'Color', colDark, 'LineWidth', 1.5);
-    text(ax1, 1.95, referenceTotal + 0.42, sprintf('Reference: $%.2fB/yr', referenceTotal), ...
-        'HorizontalAlignment', 'center', 'VerticalAlignment', 'bottom', ...
+    text(ax1, 7.45, referenceTotal + 0.42, sprintf('Reference: $%.2fB/yr', referenceTotal), ...
+        'HorizontalAlignment', 'right', 'VerticalAlignment', 'bottom', ...
         'FontSize', 9.5, 'FontWeight', 'bold', 'Color', colDark, ...
         'BackgroundColor', [1 1 1 0.88], 'Margin', 1.5);
 
     totVals = baseVals + bioAdd;
     for i = 1:numel(x)
-        if i == 4
-            % Lit. Low sits right under ref line, nudge label above it
-            text(ax1, x(i), max(totVals(i), referenceTotal) + 0.42, sprintf('$%.2fB', totVals(i)), ...
-                'HorizontalAlignment', 'center', 'VerticalAlignment', 'bottom', 'FontSize', 9.5, 'FontWeight', 'bold', 'Color', colDark);
-        elseif bioAdd(i) > 0.05
-            text(ax1, x(i), totVals(i) + 0.40, sprintf('$%.2fB', totVals(i)), ...
-                'HorizontalAlignment', 'center', 'VerticalAlignment', 'bottom', 'FontSize', 9.5, 'FontWeight', 'bold', 'Color', colDark);
-            text(ax1, x(i), baseVals(i)/2, sprintf('Fossil:\n$%.2fB', baseVals(i)), ...
-                'HorizontalAlignment', 'center', 'VerticalAlignment', 'middle', 'FontSize', 7.8, 'FontWeight', 'bold', 'Color', 'w');
-        else
-            text(ax1, x(i), totVals(i) + 0.40, sprintf('$%.2fB', totVals(i)), ...
-                'HorizontalAlignment', 'center', 'VerticalAlignment', 'bottom', 'FontSize', 9.5, 'FontWeight', 'bold', 'Color', colDark);
-        end
+        text(ax1, x(i), totVals(i) + 0.40, sprintf('$%.2fB', totVals(i)), ...
+            'HorizontalAlignment', 'center', 'VerticalAlignment', 'bottom', 'FontSize', 9.5, 'FontWeight', 'bold', 'Color', colDark);
     end
 
-    hBio0  = patch(ax1, NaN, NaN, colAmber, 'EdgeColor', 'none');
-    hBioPx = patch(ax1, NaN, NaN, [1, 0.88, 0.78], 'EdgeColor', colCrimson, 'LineWidth', 1.2);
-    legend(ax1, [hBio0, hBioPx], ...
-        {'Fossil-only NH_3 (biomass = 0)', '+ Biomass NH_3 (coal-PC proxy)'}, ...
-        'Location', 'northwest', 'Box', 'off', 'FontSize', 8.8);
+    hOther = patch(ax1, NaN, NaN, colScenario, 'EdgeColor', 'none');
+    hBioPx = patch(ax1, NaN, NaN, colBioShade, 'EdgeColor', colScenario, 'LineWidth', 1.2);
+    legend(ax1, [hBioPx, hOther], ...
+        {'Biomass NH_3', 'Other damages'}, ...
+        'Location', 'northeast', 'Box', 'off', 'FontSize', 8.8);
 
     set(ax1, 'XTick', x, 'XTickLabel', cats, 'TickLabelInterpreter', 'tex', 'FontSize', 9.2, 'Box', 'off', 'TickDir', 'out');
     xtickangle(ax1, 30);
@@ -150,7 +146,7 @@ function make_p1_sensitivity_koornneef_cesar1()
     xlim(ax2, [0, 49.0]);
     ylim(ax2, [0.3, nBars + 0.7]);
     xlabel(ax2, 'Share of Total Uncertainty, I_{p,t} (%)', 'FontSize', 11.0, 'FontWeight', 'bold');
-    title(ax2, 'B. Literature Range Uncertainty Share', 'FontSize', 12.0, 'FontWeight', 'bold', 'Color', colDark);
+    title(ax2, 'B. Uncertainty Share', 'FontSize', 12.0, 'FontWeight', 'bold', 'Color', colDark);
     grid(ax2, 'on'); ax2.GridAlpha = 0.18; ax2.YGrid = 'off';
 
     % inset donut

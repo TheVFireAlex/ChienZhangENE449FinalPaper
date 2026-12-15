@@ -27,12 +27,11 @@ function make_p1_sensitivity_koornneef_cesar1()
     mMedB     = getVal("mcneil_med_bio", "total_damages_B");
     kHighAll4 = getVal("koornneef_high_all4_bio", "total_damages_B");
 
-    fig = figure('Visible', 'off', 'Color', 'w', 'Units', 'inches', 'Position', [0.5 0.5 10.6 5.2]);
+    fig = figure('Visible', 'off', 'Color', 'w', 'Units', 'inches', 'Position', [0.5 0.5 10.6 5.0]);
     try, theme(fig, 'light'); catch, end
     set(fig, 'DefaultAxesFontName', 'Helvetica', 'DefaultTextFontName', 'Helvetica');
 
     colGray    = [100, 116, 139] / 255;
-    colOld     = [148, 163, 184] / 255;
     colTeal    = [ 13, 148, 136] / 255;
     colBlue    = [ 37,  99, 235] / 255;
     colAmber   = [217, 119,   6] / 255;
@@ -46,31 +45,40 @@ function make_p1_sensitivity_koornneef_cesar1()
     hold(ax1, 'on');
 
     cats = {'NZ Legacy', 'NZ Lit. Low', 'NZ Updated', ...
-            'NZ Lit. High', 'NZ CMP-400', 'NZ + CESAR1', 'NZ-LowCCS'};
-    x = 1:numel(cats);
+            'NZ Lit. High', 'NZ CMP-400', 'NZ + CESAR1'};
+    x = (1:numel(cats)) - 0.25;
 
     lowBioAdd  = 0;
     highBioAdd = kHighBio - kHighBio0;
+    barWidth = 0.60;
     baseVals = [nzOld, kLowAll4, mMed0, kHighAll4 - highBioAdd, ...
-                nzCmp, cesMean0, nzlowccsCmp];
+                nzCmp, cesMean0];
     bioAdd   = [0, lowBioAdd, mMedB - mMed0, highBioAdd, ...
-                0, cesMeanB - cesMean0, 0];
+                0, cesMeanB - cesMean0];
 
-    b1 = bar(ax1, x, baseVals, 0.60, 'FaceColor', 'flat', 'EdgeColor', 'none');
-    b1.CData = [colOld; colScenario; colScenario; colScenario; ...
-                colScenario; colScenario; colGray];
+    b1 = bar(ax1, x, baseVals, barWidth, 'FaceColor', 'flat', 'EdgeColor', 'none');
+    b1.CData = repmat(colScenario, numel(cats), 1);
 
     for i = 2:6
         if bioAdd(i) > 0.001
-            rectangle(ax1, 'Position', [x(i)-0.30, baseVals(i), 0.60, bioAdd(i)], ...
+            rectangle(ax1, 'Position', [x(i)-barWidth/2, baseVals(i), barWidth, bioAdd(i)], ...
                 'FaceColor', colBioShade, 'EdgeColor', colScenario, 'LineWidth', 1.2);
         end
     end
 
-    yline(ax1, referenceTotal, '--', 'Color', colDark, 'LineWidth', 1.5);
-    text(ax1, 7.45, referenceTotal + 0.42, sprintf('Reference: $%.2fB/yr', referenceTotal), ...
-        'HorizontalAlignment', 'right', 'VerticalAlignment', 'bottom', ...
+    labelX = x(end) + 0.55;
+    lineEndX = labelX - 0.12;
+    plot(ax1, [x(1)-0.55, lineEndX], [referenceTotal, referenceTotal], ...
+        '--', 'Color', colDark, 'LineWidth', 1.5);
+    plot(ax1, [x(1)-0.55, lineEndX], [nzlowccsCmp, nzlowccsCmp], ...
+        '--', 'Color', colGray, 'LineWidth', 1.5);
+    text(ax1, labelX, referenceTotal + 0.12, sprintf('Reference\n$%.2fB/yr', referenceTotal), ...
+        'HorizontalAlignment', 'left', 'VerticalAlignment', 'bottom', ...
         'FontSize', 9.5, 'FontWeight', 'bold', 'Color', colDark, ...
+        'BackgroundColor', [1 1 1 0.88], 'Margin', 1.5);
+    text(ax1, labelX, nzlowccsCmp + 0.12, sprintf('NZ-LowCCS\n$%.2fB/yr', nzlowccsCmp), ...
+        'HorizontalAlignment', 'left', 'VerticalAlignment', 'bottom', ...
+        'FontSize', 9.0, 'FontWeight', 'bold', 'Color', colGray, ...
         'BackgroundColor', [1 1 1 0.88], 'Margin', 1.5);
 
     totVals = baseVals + bioAdd;
@@ -87,8 +95,8 @@ function make_p1_sensitivity_koornneef_cesar1()
 
     set(ax1, 'XTick', x, 'XTickLabel', cats, 'TickLabelInterpreter', 'tex', 'FontSize', 9.2, 'Box', 'off', 'TickDir', 'out');
     xtickangle(ax1, 30);
-    ylim(ax1, [0, 23.2]);
-    xlim(ax1, [0.4, 7.6]);
+    ylim(ax1, [0, 25.0]);
+    xlim(ax1, [0.1, 8.0]);
     ylabel(ax1, '2050 Health Damages (2011 US$B/yr)', 'FontSize', 11.0, 'FontWeight', 'bold');
     title(ax1, 'A. 2050 Health Damages Across EF Sets', 'FontSize', 12.0, 'FontWeight', 'bold', 'Color', colDark);
     grid(ax1, 'on'); ax1.GridAlpha = 0.18; ax1.XGrid = 'off';
@@ -104,7 +112,7 @@ function make_p1_sensitivity_koornneef_cesar1()
     ax2 = axes(fig, 'Position', [0.625, 0.145, 0.355, 0.765]);
     hold(ax2, 'on');
 
-    topN = 12;
+    topN = 10;
     Ttop = Tf(1:topN, :);
     remShare = sum(Tf.importance_share_pct(topN+1:end));
     remDmgB  = sum(Tf.delta_dmg_B(topN+1:end));
@@ -129,7 +137,7 @@ function make_p1_sensitivity_koornneef_cesar1()
         labelsB{i} = sprintf('%s  %s', tDisp, pDisp);
         barCols(i, :) = polColorMap(pTxt);
     end
-    labelsB{nBars} = 'Remaining 4 IGCC pairs';
+    labelsB{nBars} = 'Remaining 6 pairs';
     barCols(nBars, :) = colGray;
 
     hb = barh(ax2, 1:nBars, shares, 0.64, 'FaceColor', 'flat', 'EdgeColor', 'none');

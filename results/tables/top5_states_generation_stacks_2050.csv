@@ -1,8 +1,8 @@
 State,Subsector,Tech Type,CCS,Year,Generation (EJ),Generation (TWh)
-FL,biomass,IGCC,True,2050,0.0252965724,7.026825666666667
+FL,biomass,IGCC,True,2050,0.0252965723999999,7.026825666666639
 FL,biomass,IGCC,False,2050,0.0066264791499998,1.8406886527777222
 FL,biomass,conv,True,2050,0.1107064382999998,30.75178841666661
-FL,biomass,conv,False,2050,0.008168994219999798,2.269165061111055
+FL,biomass,conv,False,2050,0.0081689942199997,2.2691650611110274
 FL,biomass,PC,True,2050,0.0,0.0
 FL,biomass,PC,False,2050,0.0,0.0
 FL,biomass,NGCC,True,2050,0.0,0.0
@@ -17,11 +17,11 @@ FL,biomass,NA - nuclear,True,2050,0.0,0.0
 FL,biomass,NA - nuclear,False,2050,0.0,0.0
 FL,biomass,NA - geothermal,True,2050,0.0,0.0
 FL,biomass,NA - geothermal,False,2050,0.0,0.0
-FL,coal,IGCC,True,2050,0.008404234100000001,2.3345094722222224
+FL,coal,IGCC,True,2050,0.0084042341,2.334509472222222
 FL,coal,IGCC,False,2050,0.0,0.0
 FL,coal,conv,True,2050,0.0,0.0
 FL,coal,conv,False,2050,0.0,0.0
-FL,coal,PC,True,2050,0.030115061999999998,8.365295
+FL,coal,PC,True,2050,0.0301150619999999,8.365294999999973
 FL,coal,PC,False,2050,0.000589039582,0.1636221061111111
 FL,coal,NGCC,True,2050,0.0,0.0
 FL,coal,NGCC,False,2050,0.0,0.0
@@ -41,7 +41,7 @@ FL,gas,conv,True,2050,0.0,0.0
 FL,gas,conv,False,2050,0.0,0.0
 FL,gas,PC,True,2050,0.0,0.0
 FL,gas,PC,False,2050,0.0,0.0
-FL,gas,NGCC,True,2050,0.09946358774860001,27.628774374611112
+FL,gas,NGCC,True,2050,0.0994635877486,27.62877437461111
 FL,gas,NGCC,False,2050,0.2093769678592998,58.1602688498055
 FL,gas,NA - renewable,True,2050,0.0,0.0
 FL,gas,NA - renewable,False,2050,0.0,0.0
@@ -82,7 +82,7 @@ FL,refined liquids,NGCC,False,2050,0.0,0.0
 FL,refined liquids,NA - renewable,True,2050,0.0,0.0
 FL,refined liquids,NA - renewable,False,2050,0.0,0.0
 FL,refined liquids,NA - refined liquids,True,2050,0.0,0.0
-FL,refined liquids,NA - refined liquids,False,2050,0.0005374339999999999,0.1492872222222222
+FL,refined liquids,NA - refined liquids,False,2050,0.000537434,0.14928722222222224
 FL,refined liquids,NA - gas (ST),True,2050,0.0,0.0
 FL,refined liquids,NA - gas (ST),False,2050,0.0,0.0
 FL,refined liquids,NA - nuclear,True,2050,0.0,0.0
@@ -98,7 +98,7 @@ FL,solar,PC,False,2050,0.0,0.0
 FL,solar,NGCC,True,2050,0.0,0.0
 FL,solar,NGCC,False,2050,0.0,0.0
 FL,solar,NA - renewable,True,2050,0.0,0.0
-FL,solar,NA - renewable,False,2050,0.33614936313999993,93.37482309444442
+FL,solar,NA - renewable,False,2050,0.3361493631399999,93.37482309444441
 FL,solar,NA - refined liquids,True,2050,0.0,0.0
 FL,solar,NA - refined liquids,False,2050,0.0,0.0
 FL,solar,NA - gas (ST),True,2050,0.0,0.0
@@ -161,8 +161,8 @@ FL,geothermal,NA - nuclear,True,2050,0.0,0.0
 FL,geothermal,NA - nuclear,False,2050,0.0,0.0
 FL,geothermal,NA - geothermal,True,2050,0.0,0.0
 FL,geothermal,NA - geothermal,False,2050,0.0,0.0
-IL,biomass,IGCC,True,2050,0.019210009269999998,5.33611368611111
-IL,biomass,IGCC,False,2050,0.0037060741199999997,1.0294650333333333
+IL,biomass,IGCC,True,2050,0.0192100092699999,5.336113686111084
+IL,biomass,IGCC,False,2050,0.0037060741199999,1.0294650333333055
 IL,biomass,conv,True,2050,0.0921806678,25.605741055555555
 IL,biomass,conv,False,2050,0.0038454232,1.068173111111111
 IL,biomass,PC,True,2050,0.0,0.0
@@ -179,11 +179,11 @@ IL,biomass,NA - nuclear,True,2050,0.0,0.0
 IL,biomass,NA - nuclear,False,2050,0.0,0.0
 IL,biomass,NA - geothermal,True,2050,0.0,0.0
 IL,biomass,NA - geothermal,False,2050,0.0,0.0
-IL,coal,IGCC,True,2050,0.015908230300000003,4.418952861111112
+IL,coal,IGCC,True,2050,0.0159082303,4.418952861111111
 IL,coal,IGCC,False,2050,0.0,0.0
 IL,coal,conv,True,2050,0.0,0.0
 IL,coal,conv,False,2050,0.0,0.0
-IL,coal,PC,True,2050,0.06262868399999999,17.396856666666665
+IL,coal,PC,True,2050,0.062628684,17.396856666666668
 IL,coal,PC,False,2050,0.0012233634829,0.33982318969444447
 IL,coal,NGCC,True,2050,0.0,0.0
 IL,coal,NGCC,False,2050,0.0,0.0
@@ -325,7 +325,7 @@ IL,geothermal,NA - geothermal,True,2050,0.0,0.0
 IL,geothermal,NA - geothermal,False,2050,0.0,0.0
 NJ,biomass,IGCC,True,2050,0.00591934589,1.6442627472222222
 NJ,biomass,IGCC,False,2050,0.0014200807119999,0.39446686444441664
-NJ,biomass,conv,True,2050,0.026936083029999898,7.482245286111082
+NJ,biomass,conv,True,2050,0.0269360830299999,7.482245286111084
 NJ,biomass,conv,False,2050,0.0019602341415,0.54450948375
 NJ,biomass,PC,True,2050,0.0,0.0
 NJ,biomass,PC,False,2050,0.0,0.0
@@ -422,7 +422,7 @@ NJ,solar,PC,False,2050,0.0,0.0
 NJ,solar,NGCC,True,2050,0.0,0.0
 NJ,solar,NGCC,False,2050,0.0,0.0
 NJ,solar,NA - renewable,True,2050,0.0,0.0
-NJ,solar,NA - renewable,False,2050,0.10045880360000001,27.905223222222222
+NJ,solar,NA - renewable,False,2050,0.1004588036,27.90522322222222
 NJ,solar,NA - refined liquids,True,2050,0.0,0.0
 NJ,solar,NA - refined liquids,False,2050,0.0,0.0
 NJ,solar,NA - gas (ST),True,2050,0.0,0.0
@@ -440,7 +440,7 @@ NJ,wind,PC,False,2050,0.0,0.0
 NJ,wind,NGCC,True,2050,0.0,0.0
 NJ,wind,NGCC,False,2050,0.0,0.0
 NJ,wind,NA - renewable,True,2050,0.0,0.0
-NJ,wind,NA - renewable,False,2050,0.06019783886999999,16.72162190833333
+NJ,wind,NA - renewable,False,2050,0.0601978388699999,16.721621908333304
 NJ,wind,NA - refined liquids,True,2050,0.0,0.0
 NJ,wind,NA - refined liquids,False,2050,0.0,0.0
 NJ,wind,NA - gas (ST),True,2050,0.0,0.0
@@ -486,7 +486,7 @@ NJ,geothermal,NA - nuclear,False,2050,0.0,0.0
 NJ,geothermal,NA - geothermal,True,2050,0.0,0.0
 NJ,geothermal,NA - geothermal,False,2050,0.0,0.0
 PA,biomass,IGCC,True,2050,0.0177980075,4.943890972222222
-PA,biomass,IGCC,False,2050,0.004131504990000001,1.147640275
+PA,biomass,IGCC,False,2050,0.00413150499,1.1476402749999999
 PA,biomass,conv,True,2050,0.0822525702,22.847936166666667
 PA,biomass,conv,False,2050,0.00570222153,1.583950425
 PA,biomass,PC,True,2050,0.0,0.0
@@ -503,12 +503,12 @@ PA,biomass,NA - nuclear,True,2050,0.0,0.0
 PA,biomass,NA - nuclear,False,2050,0.0,0.0
 PA,biomass,NA - geothermal,True,2050,0.0,0.0
 PA,biomass,NA - geothermal,False,2050,0.0,0.0
-PA,coal,IGCC,True,2050,0.013357584999999998,3.7104402777777774
+PA,coal,IGCC,True,2050,0.013357585,3.710440277777778
 PA,coal,IGCC,False,2050,0.0,0.0
 PA,coal,conv,True,2050,0.0,0.0
 PA,coal,conv,False,2050,0.0,0.0
 PA,coal,PC,True,2050,0.049501596,13.750443333333333
-PA,coal,PC,False,2050,0.0006433435000000001,0.1787065277777778
+PA,coal,PC,False,2050,0.0006433435,0.17870652777777776
 PA,coal,NGCC,True,2050,0.0,0.0
 PA,coal,NGCC,False,2050,0.0,0.0
 PA,coal,NA - renewable,True,2050,0.0,0.0
@@ -647,8 +647,8 @@ PA,geothermal,NA - nuclear,True,2050,0.0,0.0
 PA,geothermal,NA - nuclear,False,2050,0.0,0.0
 PA,geothermal,NA - geothermal,True,2050,0.0,0.0
 PA,geothermal,NA - geothermal,False,2050,0.0,0.0
-TX,biomass,IGCC,True,2050,0.030770638399999897,8.547399555555527
-TX,biomass,IGCC,False,2050,0.005340320309999999,1.4834223083333329
+TX,biomass,IGCC,True,2050,0.0307706383999999,8.547399555555527
+TX,biomass,IGCC,False,2050,0.00534032031,1.483422308333333
 TX,biomass,conv,True,2050,0.1429139845999999,39.698329055555526
 TX,biomass,conv,False,2050,0.0051737773,1.437160361111111
 TX,biomass,PC,True,2050,0.0,0.0
@@ -665,12 +665,12 @@ TX,biomass,NA - nuclear,True,2050,0.0,0.0
 TX,biomass,NA - nuclear,False,2050,0.0,0.0
 TX,biomass,NA - geothermal,True,2050,0.0,0.0
 TX,biomass,NA - geothermal,False,2050,0.0,0.0
-TX,coal,IGCC,True,2050,0.021187552599999798,5.885431277777721
+TX,coal,IGCC,True,2050,0.0211875525999997,5.885431277777695
 TX,coal,IGCC,False,2050,0.0,0.0
 TX,coal,conv,True,2050,0.0,0.0
 TX,coal,conv,False,2050,0.0,0.0
-TX,coal,PC,True,2050,0.08904069499999981,24.733526388888833
-TX,coal,PC,False,2050,0.0006429672900000001,0.17860202500000003
+TX,coal,PC,True,2050,0.0890406949999998,24.73352638888883
+TX,coal,PC,False,2050,0.00064296729,0.178602025
 TX,coal,NGCC,True,2050,0.0,0.0
 TX,coal,NGCC,False,2050,0.0,0.0
 TX,coal,NA - renewable,True,2050,0.0,0.0
@@ -689,7 +689,7 @@ TX,gas,conv,True,2050,0.0,0.0
 TX,gas,conv,False,2050,0.0,0.0
 TX,gas,PC,True,2050,0.0,0.0
 TX,gas,PC,False,2050,0.0,0.0
-TX,gas,NGCC,True,2050,0.23822606989710993,66.17390830475276
+TX,gas,NGCC,True,2050,0.2382260698971099,66.17390830475274
 TX,gas,NGCC,False,2050,0.2665720469148999,74.0477908096944
 TX,gas,NA - renewable,True,2050,0.0,0.0
 TX,gas,NA - renewable,False,2050,0.0,0.0
@@ -764,7 +764,7 @@ TX,wind,PC,False,2050,0.0,0.0
 TX,wind,NGCC,True,2050,0.0,0.0
 TX,wind,NGCC,False,2050,0.0,0.0
 TX,wind,NA - renewable,True,2050,0.0,0.0
-TX,wind,NA - renewable,False,2050,1.0895807679999998,302.6613244444444
+TX,wind,NA - renewable,False,2050,1.089580768,302.66132444444446
 TX,wind,NA - refined liquids,True,2050,0.0,0.0
 TX,wind,NA - refined liquids,False,2050,0.0,0.0
 TX,wind,NA - gas (ST),True,2050,0.0,0.0

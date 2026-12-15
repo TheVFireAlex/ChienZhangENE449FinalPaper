@@ -80,6 +80,7 @@ export GCAM_SCENARIO_S5="exact scenario identifier for S5"
 export GCAM_SCENARIO_S6="exact scenario identifier for S6"
 ./src/gcam_pipeline/run_pipeline.sh
 ```
+For instance, `GCAM_DB_NAME` might be `database_basexdb_your_chosen_name` and `GCAM_SCENARIO_S4` might be `GCAM-usa_ref +timestamp`.
 
 The pipeline runs generation queries, aggregates generation and damages, prepares plant-level files, and writes the P5 CO2 trajectory. It requires the GCAM database and query files locally; it does not install GCAM itself.
 

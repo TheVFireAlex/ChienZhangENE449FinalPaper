@@ -1,8 +1,8 @@
 function make_p6_damage_comparison()
-% MAKE_P6_DAMAGE_COMPARISON Figure P6: CMP-400 and McNeil median damages.
+% MAKE_P6_DAMAGE_COMPARISON Figure P6: CMP-400 and Updated damages.
 %   Panel A: 2021-2050 Reference, NZ, and NZLowCCS damage trajectories with
-%            McNeil median amine NH3 and NZ/NZLowCCS CMP-400 comparisons.
-%   Panel B: 2050 pollutant damage bridge from NZ / Legacy to NZ / Median.
+%            Updated (McNeil median amine NH3) and NZ/NZLowCCS CMP-400 comparisons.
+%   Panel B: 2050 pollutant damage bridge from NZ / Legacy to NZ / Updated.
 %   Saves a 300 DPI PNG and the trajectory and waterfall source tables.
 
     repoDir = fileparts(fileparts(fileparts(mfilename('fullpath'))));
@@ -76,12 +76,12 @@ function make_p6_damage_comparison()
     startTotal = sum(nzFigureData.('Total Damages (2050) (old EFs) ($2011)'), 'omitnan') / 1e9;
     endTotal = nzMedianTotal(end);
     if abs(sum(pollutantDeltas) - (endTotal - startTotal)) > 1e-6
-        error('Pollutant deltas do not reconcile to the NZ / Legacy and NZ / Median totals.');
+        error('Pollutant deltas do not reconcile to the NZ / Legacy and NZ / Updated totals.');
     end
 
     cumulative = startTotal;
     bridgeValues = zeros(numel(pollutants) + 2, 3);
-    bridgeLabels = [{'NZ / Legacy'}, pollutants, {'NZ / Median'}]';
+    bridgeLabels = [{'NZ / Legacy'}, pollutants, {'NZ / Updated'}]';
     bridgeValues(1, :) = [NaN, cumulative, cumulative];
     for pi = 1:numel(pollutants)
         cumulative = cumulative + pollutantDeltas(pi);
@@ -147,8 +147,8 @@ function make_p6_damage_comparison()
 
     legend(ax1, ...
         [hReferenceMedian, hNzMedian, hNzCmp, hLowCcsMedian, hLowCcsCmp], ...
-        {'Reference / Median', 'NZ / Median', 'NZ / CMP', ...
-        'NZ-LowCCS / Median', 'NZ-LowCCS / CMP'}, ...
+        {'Reference / Updated', 'NZ / Updated', 'NZ / CMP-400', ...
+        'NZ-LowCCS / Updated', 'NZ-LowCCS / CMP-400'}, ...
         'Location', 'northeast', 'Box', 'off', 'FontSize', 7.2);
 
     labelX = 2050.8;
@@ -176,7 +176,7 @@ function make_p6_damage_comparison()
             'FontSize', 8, 'FontWeight', 'normal', 'Color', colDark);
     end
 
-    % Panel B: 2050 pollutant-by-pollutant bridge from NZ / Legacy to NZ / Median
+    % Panel B: 2050 pollutant-by-pollutant bridge from NZ / Legacy to NZ / Updated
     ax2 = axes(fig, 'Position', [0.56, 0.16, 0.39, 0.65]);
     ax2.Color = 'w';
     ax2.XColor = colDark;
@@ -222,14 +222,14 @@ function make_p6_damage_comparison()
         'FontWeight', 'normal', 'Color', colDark);
 
     set(ax2, 'XTick', x, ...
-        'XTickLabel', {'NZ / Legacy', 'SO_2', 'NO_x', 'PM_{2.5}', 'NH_3', 'NZ / Median'}, ...
+        'XTickLabel', {'NZ / Legacy', 'SO_2', 'NO_x', 'PM_{2.5}', 'NH_3', 'NZ / Updated'}, ...
         'TickLabelInterpreter', 'tex', 'FontSize', 8.5, 'Box', 'off', 'TickDir', 'out');
     xlim(ax2, [0.45, 6.55]);
     ylim(ax2, [0, 20]);
     yticks(ax2, 0:5:20);
     ylabel(ax2, sprintf('2050 National Annual Damages\n(2011 US$ Billion / yr)'), ...
         'FontSize', 9.5, 'FontWeight', 'normal');
-    panelTitleB = title(ax2, 'B. 2050 Change by Pollutant: NZ / Legacy to NZ / Median', ...
+    panelTitleB = title(ax2, 'B. 2050 Change by Pollutant: NZ / Legacy to NZ / Updated', ...
         'FontSize', 11, 'FontWeight', 'normal', 'Color', colDark);
     panelTitleB.Units = 'normalized';
     panelTitleB.Position = [0.5, 1.08, 0];

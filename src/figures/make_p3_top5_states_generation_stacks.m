@@ -101,8 +101,8 @@ function make_p3_top5_states_generation_stacks()
     set(ax2, 'YTick', 1:5, 'YTickLabel', flip(states), 'FontSize', 10.5, 'Box', 'off', 'TickDir', 'out');
     ylim(ax2, [-0.35, 5.55]);
     xlim(ax2, [0, 1780]);
-    xlabel(ax2, '2050 NH_3 Damages (2011 US$M/yr, MEA Median)', 'FontSize', 11.5, 'FontWeight', 'bold');
-    title(ax2, 'B. NH_3 Damages & Intensity ($/t NH_3)', 'FontSize', 12.5, 'FontWeight', 'bold', 'Color', colDark);
+    xlabel(ax2, '2050 NH_3 Damages (2011 US$M/yr, Updated)', 'FontSize', 11.5, 'FontWeight', 'bold');
+    title(ax2, 'B. NH_3 Damages & Mean $/t NH_3', 'FontSize', 12.5, 'FontWeight', 'bold', 'Color', colDark);
     legend(ax2, {'Coal + gas NH_3', 'Biomass NH_3 (coal-PC factor)'}, ...
         'Location', 'southeast', 'Box', 'off', 'FontSize', 9.5);
     grid(ax2, 'on'); ax2.GridAlpha = 0.18; ax2.YGrid = 'off';

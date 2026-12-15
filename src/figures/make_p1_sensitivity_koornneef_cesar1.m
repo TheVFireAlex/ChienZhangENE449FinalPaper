@@ -19,7 +19,6 @@ function make_p1_sensitivity_koornneef_cesar1()
 
     cesMean0  = getVal("cesar1_mean_bio0", "total_damages_B");
     cesMeanB  = getVal("cesar1_mean_bio", "total_damages_B");
-    cesHighB  = getVal("cesar1_high_bio", "total_damages_B");
 
     kLowAll4  = getVal("koornneef_low_all4_bio0", "total_damages_B");
     mMed0     = getVal("mcneil_med_bio0", "total_damages_B");
@@ -36,7 +35,6 @@ function make_p1_sensitivity_koornneef_cesar1()
     colBlue    = [ 37,  99, 235] / 255;
     colAmber   = [217, 119,   6] / 255;
     colCrimson = [220,  38,  38] / 255;
-    colNavy    = [ 30,  58,  95] / 255;
     colDark    = [ 31,  41,  55] / 255;
 
     % Panel A
@@ -62,12 +60,6 @@ function make_p1_sensitivity_koornneef_cesar1()
         end
     end
 
-    % CESAR1 upper whisker (0.10 to 3.27 mg/kWh)
-    plot(ax1, [3, 3], [cesMeanB, cesHighB], '-', 'Color', colNavy, 'LineWidth', 1.9);
-    plot(ax1, [2.82, 3.18], [cesHighB, cesHighB], '-', 'Color', colNavy, 'LineWidth', 2.2);
-    text(ax1, 3, cesHighB + 0.40, sprintf('Max:\n$%.2fB', cesHighB), ...
-        'HorizontalAlignment', 'center', 'VerticalAlignment', 'bottom', 'FontSize', 9.0, 'Color', colNavy, 'FontWeight', 'bold');
-
     yline(ax1, referenceTotal, '--', 'Color', colDark, 'LineWidth', 1.5);
     text(ax1, 1.95, referenceTotal + 0.42, sprintf('Reference: $%.2fB/yr', referenceTotal), ...
         'HorizontalAlignment', 'center', 'VerticalAlignment', 'bottom', ...
@@ -76,10 +68,7 @@ function make_p1_sensitivity_koornneef_cesar1()
 
     totVals = baseVals + bioAdd;
     for i = 1:numel(x)
-        if i == 3
-            text(ax1, x(i), baseVals(i)/2, sprintf('$%.2fB', totVals(i)), ...
-                'HorizontalAlignment', 'center', 'VerticalAlignment', 'middle', 'FontSize', 8.0, 'FontWeight', 'bold', 'Color', 'w');
-        elseif i == 4
+        if i == 4
             % Lit. Low sits right under ref line, nudge label above it
             text(ax1, x(i), max(totVals(i), referenceTotal) + 0.42, sprintf('$%.2fB', totVals(i)), ...
                 'HorizontalAlignment', 'center', 'VerticalAlignment', 'bottom', 'FontSize', 9.5, 'FontWeight', 'bold', 'Color', colDark);
@@ -96,9 +85,8 @@ function make_p1_sensitivity_koornneef_cesar1()
 
     hBio0  = patch(ax1, NaN, NaN, colAmber, 'EdgeColor', 'none');
     hBioPx = patch(ax1, NaN, NaN, [1, 0.88, 0.78], 'EdgeColor', colCrimson, 'LineWidth', 1.2);
-    hWhisk = plot(ax1, NaN, NaN, '-', 'Color', colNavy, 'LineWidth', 2.0);
-    legend(ax1, [hBio0, hBioPx, hWhisk], ...
-        {'Fossil-only NH_3 (biomass = 0)', '+ Biomass NH_3 (coal-PC proxy)', 'CESAR1 max (3.27 mg/kWh)'}, ...
+    legend(ax1, [hBio0, hBioPx], ...
+        {'Fossil-only NH_3 (biomass = 0)', '+ Biomass NH_3 (coal-PC proxy)'}, ...
         'Location', 'northwest', 'Box', 'off', 'FontSize', 8.8);
 
     set(ax1, 'XTick', x, 'XTickLabel', cats, 'TickLabelInterpreter', 'tex', 'FontSize', 9.2, 'Box', 'off', 'TickDir', 'out');

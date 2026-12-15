@@ -1,0 +1,811 @@
+State,Subsector,Tech Type,CCS,Year,Generation (EJ),Generation (TWh)
+FL,biomass,IGCC,True,2050,0.0252965724,7.026825666666667
+FL,biomass,IGCC,False,2050,0.0066264791499998,1.8406886527777222
+FL,biomass,conv,True,2050,0.1107064382999998,30.75178841666661
+FL,biomass,conv,False,2050,0.008168994219999798,2.269165061111055
+FL,biomass,PC,True,2050,0.0,0.0
+FL,biomass,PC,False,2050,0.0,0.0
+FL,biomass,NGCC,True,2050,0.0,0.0
+FL,biomass,NGCC,False,2050,0.0,0.0
+FL,biomass,NA - renewable,True,2050,0.0,0.0
+FL,biomass,NA - renewable,False,2050,0.0,0.0
+FL,biomass,NA - refined liquids,True,2050,0.0,0.0
+FL,biomass,NA - refined liquids,False,2050,0.0,0.0
+FL,biomass,NA - gas (ST),True,2050,0.0,0.0
+FL,biomass,NA - gas (ST),False,2050,0.0,0.0
+FL,biomass,NA - nuclear,True,2050,0.0,0.0
+FL,biomass,NA - nuclear,False,2050,0.0,0.0
+FL,biomass,NA - geothermal,True,2050,0.0,0.0
+FL,biomass,NA - geothermal,False,2050,0.0,0.0
+FL,coal,IGCC,True,2050,0.008404234100000001,2.3345094722222224
+FL,coal,IGCC,False,2050,0.0,0.0
+FL,coal,conv,True,2050,0.0,0.0
+FL,coal,conv,False,2050,0.0,0.0
+FL,coal,PC,True,2050,0.030115061999999998,8.365295
+FL,coal,PC,False,2050,0.000589039582,0.1636221061111111
+FL,coal,NGCC,True,2050,0.0,0.0
+FL,coal,NGCC,False,2050,0.0,0.0
+FL,coal,NA - renewable,True,2050,0.0,0.0
+FL,coal,NA - renewable,False,2050,0.0,0.0
+FL,coal,NA - refined liquids,True,2050,0.0,0.0
+FL,coal,NA - refined liquids,False,2050,0.0,0.0
+FL,coal,NA - gas (ST),True,2050,0.0,0.0
+FL,coal,NA - gas (ST),False,2050,0.0,0.0
+FL,coal,NA - nuclear,True,2050,0.0,0.0
+FL,coal,NA - nuclear,False,2050,0.0,0.0
+FL,coal,NA - geothermal,True,2050,0.0,0.0
+FL,coal,NA - geothermal,False,2050,0.0,0.0
+FL,gas,IGCC,True,2050,0.0,0.0
+FL,gas,IGCC,False,2050,0.0,0.0
+FL,gas,conv,True,2050,0.0,0.0
+FL,gas,conv,False,2050,0.0,0.0
+FL,gas,PC,True,2050,0.0,0.0
+FL,gas,PC,False,2050,0.0,0.0
+FL,gas,NGCC,True,2050,0.09946358774860001,27.628774374611112
+FL,gas,NGCC,False,2050,0.2093769678592998,58.1602688498055
+FL,gas,NA - renewable,True,2050,0.0,0.0
+FL,gas,NA - renewable,False,2050,0.0,0.0
+FL,gas,NA - refined liquids,True,2050,0.0,0.0
+FL,gas,NA - refined liquids,False,2050,0.0,0.0
+FL,gas,NA - gas (ST),True,2050,0.0,0.0
+FL,gas,NA - gas (ST),False,2050,0.000286244848863,0.07951245801750001
+FL,gas,NA - nuclear,True,2050,0.0,0.0
+FL,gas,NA - nuclear,False,2050,0.0,0.0
+FL,gas,NA - geothermal,True,2050,0.0,0.0
+FL,gas,NA - geothermal,False,2050,0.0,0.0
+FL,hydro,IGCC,True,2050,0.0,0.0
+FL,hydro,IGCC,False,2050,0.0,0.0
+FL,hydro,conv,True,2050,0.0,0.0
+FL,hydro,conv,False,2050,0.0,0.0
+FL,hydro,PC,True,2050,0.0,0.0
+FL,hydro,PC,False,2050,0.0,0.0
+FL,hydro,NGCC,True,2050,0.0,0.0
+FL,hydro,NGCC,False,2050,0.0,0.0
+FL,hydro,NA - renewable,True,2050,0.0,0.0
+FL,hydro,NA - renewable,False,2050,0.0008588,0.23855555555555555
+FL,hydro,NA - refined liquids,True,2050,0.0,0.0
+FL,hydro,NA - refined liquids,False,2050,0.0,0.0
+FL,hydro,NA - gas (ST),True,2050,0.0,0.0
+FL,hydro,NA - gas (ST),False,2050,0.0,0.0
+FL,hydro,NA - nuclear,True,2050,0.0,0.0
+FL,hydro,NA - nuclear,False,2050,0.0,0.0
+FL,hydro,NA - geothermal,True,2050,0.0,0.0
+FL,hydro,NA - geothermal,False,2050,0.0,0.0
+FL,refined liquids,IGCC,True,2050,0.0,0.0
+FL,refined liquids,IGCC,False,2050,0.0,0.0
+FL,refined liquids,conv,True,2050,0.0,0.0
+FL,refined liquids,conv,False,2050,0.0,0.0
+FL,refined liquids,PC,True,2050,0.0,0.0
+FL,refined liquids,PC,False,2050,0.0,0.0
+FL,refined liquids,NGCC,True,2050,0.0,0.0
+FL,refined liquids,NGCC,False,2050,0.0,0.0
+FL,refined liquids,NA - renewable,True,2050,0.0,0.0
+FL,refined liquids,NA - renewable,False,2050,0.0,0.0
+FL,refined liquids,NA - refined liquids,True,2050,0.0,0.0
+FL,refined liquids,NA - refined liquids,False,2050,0.0005374339999999999,0.1492872222222222
+FL,refined liquids,NA - gas (ST),True,2050,0.0,0.0
+FL,refined liquids,NA - gas (ST),False,2050,0.0,0.0
+FL,refined liquids,NA - nuclear,True,2050,0.0,0.0
+FL,refined liquids,NA - nuclear,False,2050,0.0,0.0
+FL,refined liquids,NA - geothermal,True,2050,0.0,0.0
+FL,refined liquids,NA - geothermal,False,2050,0.0,0.0
+FL,solar,IGCC,True,2050,0.0,0.0
+FL,solar,IGCC,False,2050,0.0,0.0
+FL,solar,conv,True,2050,0.0,0.0
+FL,solar,conv,False,2050,0.0,0.0
+FL,solar,PC,True,2050,0.0,0.0
+FL,solar,PC,False,2050,0.0,0.0
+FL,solar,NGCC,True,2050,0.0,0.0
+FL,solar,NGCC,False,2050,0.0,0.0
+FL,solar,NA - renewable,True,2050,0.0,0.0
+FL,solar,NA - renewable,False,2050,0.33614936313999993,93.37482309444442
+FL,solar,NA - refined liquids,True,2050,0.0,0.0
+FL,solar,NA - refined liquids,False,2050,0.0,0.0
+FL,solar,NA - gas (ST),True,2050,0.0,0.0
+FL,solar,NA - gas (ST),False,2050,0.0,0.0
+FL,solar,NA - nuclear,True,2050,0.0,0.0
+FL,solar,NA - nuclear,False,2050,0.0,0.0
+FL,solar,NA - geothermal,True,2050,0.0,0.0
+FL,solar,NA - geothermal,False,2050,0.0,0.0
+FL,wind,IGCC,True,2050,0.0,0.0
+FL,wind,IGCC,False,2050,0.0,0.0
+FL,wind,conv,True,2050,0.0,0.0
+FL,wind,conv,False,2050,0.0,0.0
+FL,wind,PC,True,2050,0.0,0.0
+FL,wind,PC,False,2050,0.0,0.0
+FL,wind,NGCC,True,2050,0.0,0.0
+FL,wind,NGCC,False,2050,0.0,0.0
+FL,wind,NA - renewable,True,2050,0.0,0.0
+FL,wind,NA - renewable,False,2050,0.1643402623,45.65007286111111
+FL,wind,NA - refined liquids,True,2050,0.0,0.0
+FL,wind,NA - refined liquids,False,2050,0.0,0.0
+FL,wind,NA - gas (ST),True,2050,0.0,0.0
+FL,wind,NA - gas (ST),False,2050,0.0,0.0
+FL,wind,NA - nuclear,True,2050,0.0,0.0
+FL,wind,NA - nuclear,False,2050,0.0,0.0
+FL,wind,NA - geothermal,True,2050,0.0,0.0
+FL,wind,NA - geothermal,False,2050,0.0,0.0
+FL,nuclear,IGCC,True,2050,0.0,0.0
+FL,nuclear,IGCC,False,2050,0.0,0.0
+FL,nuclear,conv,True,2050,0.0,0.0
+FL,nuclear,conv,False,2050,0.0,0.0
+FL,nuclear,PC,True,2050,0.0,0.0
+FL,nuclear,PC,False,2050,0.0,0.0
+FL,nuclear,NGCC,True,2050,0.0,0.0
+FL,nuclear,NGCC,False,2050,0.0,0.0
+FL,nuclear,NA - renewable,True,2050,0.0,0.0
+FL,nuclear,NA - renewable,False,2050,0.0,0.0
+FL,nuclear,NA - refined liquids,True,2050,0.0,0.0
+FL,nuclear,NA - refined liquids,False,2050,0.0,0.0
+FL,nuclear,NA - gas (ST),True,2050,0.0,0.0
+FL,nuclear,NA - gas (ST),False,2050,0.0,0.0
+FL,nuclear,NA - nuclear,True,2050,0.0,0.0
+FL,nuclear,NA - nuclear,False,2050,0.0866702,24.075055555555554
+FL,nuclear,NA - geothermal,True,2050,0.0,0.0
+FL,nuclear,NA - geothermal,False,2050,0.0,0.0
+FL,geothermal,IGCC,True,2050,0.0,0.0
+FL,geothermal,IGCC,False,2050,0.0,0.0
+FL,geothermal,conv,True,2050,0.0,0.0
+FL,geothermal,conv,False,2050,0.0,0.0
+FL,geothermal,PC,True,2050,0.0,0.0
+FL,geothermal,PC,False,2050,0.0,0.0
+FL,geothermal,NGCC,True,2050,0.0,0.0
+FL,geothermal,NGCC,False,2050,0.0,0.0
+FL,geothermal,NA - renewable,True,2050,0.0,0.0
+FL,geothermal,NA - renewable,False,2050,0.0,0.0
+FL,geothermal,NA - refined liquids,True,2050,0.0,0.0
+FL,geothermal,NA - refined liquids,False,2050,0.0,0.0
+FL,geothermal,NA - gas (ST),True,2050,0.0,0.0
+FL,geothermal,NA - gas (ST),False,2050,0.0,0.0
+FL,geothermal,NA - nuclear,True,2050,0.0,0.0
+FL,geothermal,NA - nuclear,False,2050,0.0,0.0
+FL,geothermal,NA - geothermal,True,2050,0.0,0.0
+FL,geothermal,NA - geothermal,False,2050,0.0,0.0
+IL,biomass,IGCC,True,2050,0.019210009269999998,5.33611368611111
+IL,biomass,IGCC,False,2050,0.0037060741199999997,1.0294650333333333
+IL,biomass,conv,True,2050,0.0921806678,25.605741055555555
+IL,biomass,conv,False,2050,0.0038454232,1.068173111111111
+IL,biomass,PC,True,2050,0.0,0.0
+IL,biomass,PC,False,2050,0.0,0.0
+IL,biomass,NGCC,True,2050,0.0,0.0
+IL,biomass,NGCC,False,2050,0.0,0.0
+IL,biomass,NA - renewable,True,2050,0.0,0.0
+IL,biomass,NA - renewable,False,2050,0.0,0.0
+IL,biomass,NA - refined liquids,True,2050,0.0,0.0
+IL,biomass,NA - refined liquids,False,2050,0.0,0.0
+IL,biomass,NA - gas (ST),True,2050,0.0,0.0
+IL,biomass,NA - gas (ST),False,2050,0.0,0.0
+IL,biomass,NA - nuclear,True,2050,0.0,0.0
+IL,biomass,NA - nuclear,False,2050,0.0,0.0
+IL,biomass,NA - geothermal,True,2050,0.0,0.0
+IL,biomass,NA - geothermal,False,2050,0.0,0.0
+IL,coal,IGCC,True,2050,0.015908230300000003,4.418952861111112
+IL,coal,IGCC,False,2050,0.0,0.0
+IL,coal,conv,True,2050,0.0,0.0
+IL,coal,conv,False,2050,0.0,0.0
+IL,coal,PC,True,2050,0.06262868399999999,17.396856666666665
+IL,coal,PC,False,2050,0.0012233634829,0.33982318969444447
+IL,coal,NGCC,True,2050,0.0,0.0
+IL,coal,NGCC,False,2050,0.0,0.0
+IL,coal,NA - renewable,True,2050,0.0,0.0
+IL,coal,NA - renewable,False,2050,0.0,0.0
+IL,coal,NA - refined liquids,True,2050,0.0,0.0
+IL,coal,NA - refined liquids,False,2050,0.0,0.0
+IL,coal,NA - gas (ST),True,2050,0.0,0.0
+IL,coal,NA - gas (ST),False,2050,0.0,0.0
+IL,coal,NA - nuclear,True,2050,0.0,0.0
+IL,coal,NA - nuclear,False,2050,0.0,0.0
+IL,coal,NA - geothermal,True,2050,0.0,0.0
+IL,coal,NA - geothermal,False,2050,0.0,0.0
+IL,gas,IGCC,True,2050,0.0,0.0
+IL,gas,IGCC,False,2050,0.0,0.0
+IL,gas,conv,True,2050,0.0,0.0
+IL,gas,conv,False,2050,0.0,0.0
+IL,gas,PC,True,2050,0.0,0.0
+IL,gas,PC,False,2050,0.0,0.0
+IL,gas,NGCC,True,2050,0.085059907314,23.627752031666667
+IL,gas,NGCC,False,2050,0.0915066104399998,25.418502899999943
+IL,gas,NA - renewable,True,2050,0.0,0.0
+IL,gas,NA - renewable,False,2050,0.0,0.0
+IL,gas,NA - refined liquids,True,2050,0.0,0.0
+IL,gas,NA - refined liquids,False,2050,0.0,0.0
+IL,gas,NA - gas (ST),True,2050,0.0,0.0
+IL,gas,NA - gas (ST),False,2050,0.0002308789802,0.06413305005555556
+IL,gas,NA - nuclear,True,2050,0.0,0.0
+IL,gas,NA - nuclear,False,2050,0.0,0.0
+IL,gas,NA - geothermal,True,2050,0.0,0.0
+IL,gas,NA - geothermal,False,2050,0.0,0.0
+IL,hydro,IGCC,True,2050,0.0,0.0
+IL,hydro,IGCC,False,2050,0.0,0.0
+IL,hydro,conv,True,2050,0.0,0.0
+IL,hydro,conv,False,2050,0.0,0.0
+IL,hydro,PC,True,2050,0.0,0.0
+IL,hydro,PC,False,2050,0.0,0.0
+IL,hydro,NGCC,True,2050,0.0,0.0
+IL,hydro,NGCC,False,2050,0.0,0.0
+IL,hydro,NA - renewable,True,2050,0.0,0.0
+IL,hydro,NA - renewable,False,2050,0.000496,0.13777777777777778
+IL,hydro,NA - refined liquids,True,2050,0.0,0.0
+IL,hydro,NA - refined liquids,False,2050,0.0,0.0
+IL,hydro,NA - gas (ST),True,2050,0.0,0.0
+IL,hydro,NA - gas (ST),False,2050,0.0,0.0
+IL,hydro,NA - nuclear,True,2050,0.0,0.0
+IL,hydro,NA - nuclear,False,2050,0.0,0.0
+IL,hydro,NA - geothermal,True,2050,0.0,0.0
+IL,hydro,NA - geothermal,False,2050,0.0,0.0
+IL,refined liquids,IGCC,True,2050,0.0,0.0
+IL,refined liquids,IGCC,False,2050,0.0,0.0
+IL,refined liquids,conv,True,2050,0.0,0.0
+IL,refined liquids,conv,False,2050,0.0,0.0
+IL,refined liquids,PC,True,2050,0.0,0.0
+IL,refined liquids,PC,False,2050,0.0,0.0
+IL,refined liquids,NGCC,True,2050,0.0,0.0
+IL,refined liquids,NGCC,False,2050,0.0,0.0
+IL,refined liquids,NA - renewable,True,2050,0.0,0.0
+IL,refined liquids,NA - renewable,False,2050,0.0,0.0
+IL,refined liquids,NA - refined liquids,True,2050,0.0,0.0
+IL,refined liquids,NA - refined liquids,False,2050,1.26688e-05,0.003519111111111111
+IL,refined liquids,NA - gas (ST),True,2050,0.0,0.0
+IL,refined liquids,NA - gas (ST),False,2050,0.0,0.0
+IL,refined liquids,NA - nuclear,True,2050,0.0,0.0
+IL,refined liquids,NA - nuclear,False,2050,0.0,0.0
+IL,refined liquids,NA - geothermal,True,2050,0.0,0.0
+IL,refined liquids,NA - geothermal,False,2050,0.0,0.0
+IL,solar,IGCC,True,2050,0.0,0.0
+IL,solar,IGCC,False,2050,0.0,0.0
+IL,solar,conv,True,2050,0.0,0.0
+IL,solar,conv,False,2050,0.0,0.0
+IL,solar,PC,True,2050,0.0,0.0
+IL,solar,PC,False,2050,0.0,0.0
+IL,solar,NGCC,True,2050,0.0,0.0
+IL,solar,NGCC,False,2050,0.0,0.0
+IL,solar,NA - renewable,True,2050,0.0,0.0
+IL,solar,NA - renewable,False,2050,0.226980367,63.05010194444444
+IL,solar,NA - refined liquids,True,2050,0.0,0.0
+IL,solar,NA - refined liquids,False,2050,0.0,0.0
+IL,solar,NA - gas (ST),True,2050,0.0,0.0
+IL,solar,NA - gas (ST),False,2050,0.0,0.0
+IL,solar,NA - nuclear,True,2050,0.0,0.0
+IL,solar,NA - nuclear,False,2050,0.0,0.0
+IL,solar,NA - geothermal,True,2050,0.0,0.0
+IL,solar,NA - geothermal,False,2050,0.0,0.0
+IL,wind,IGCC,True,2050,0.0,0.0
+IL,wind,IGCC,False,2050,0.0,0.0
+IL,wind,conv,True,2050,0.0,0.0
+IL,wind,conv,False,2050,0.0,0.0
+IL,wind,PC,True,2050,0.0,0.0
+IL,wind,PC,False,2050,0.0,0.0
+IL,wind,NGCC,True,2050,0.0,0.0
+IL,wind,NGCC,False,2050,0.0,0.0
+IL,wind,NA - renewable,True,2050,0.0,0.0
+IL,wind,NA - renewable,False,2050,0.684793534,190.2204261111111
+IL,wind,NA - refined liquids,True,2050,0.0,0.0
+IL,wind,NA - refined liquids,False,2050,0.0,0.0
+IL,wind,NA - gas (ST),True,2050,0.0,0.0
+IL,wind,NA - gas (ST),False,2050,0.0,0.0
+IL,wind,NA - nuclear,True,2050,0.0,0.0
+IL,wind,NA - nuclear,False,2050,0.0,0.0
+IL,wind,NA - geothermal,True,2050,0.0,0.0
+IL,wind,NA - geothermal,False,2050,0.0,0.0
+IL,nuclear,IGCC,True,2050,0.0,0.0
+IL,nuclear,IGCC,False,2050,0.0,0.0
+IL,nuclear,conv,True,2050,0.0,0.0
+IL,nuclear,conv,False,2050,0.0,0.0
+IL,nuclear,PC,True,2050,0.0,0.0
+IL,nuclear,PC,False,2050,0.0,0.0
+IL,nuclear,NGCC,True,2050,0.0,0.0
+IL,nuclear,NGCC,False,2050,0.0,0.0
+IL,nuclear,NA - renewable,True,2050,0.0,0.0
+IL,nuclear,NA - renewable,False,2050,0.0,0.0
+IL,nuclear,NA - refined liquids,True,2050,0.0,0.0
+IL,nuclear,NA - refined liquids,False,2050,0.0,0.0
+IL,nuclear,NA - gas (ST),True,2050,0.0,0.0
+IL,nuclear,NA - gas (ST),False,2050,0.0,0.0
+IL,nuclear,NA - nuclear,True,2050,0.0,0.0
+IL,nuclear,NA - nuclear,False,2050,0.14220303,39.500841666666666
+IL,nuclear,NA - geothermal,True,2050,0.0,0.0
+IL,nuclear,NA - geothermal,False,2050,0.0,0.0
+IL,geothermal,IGCC,True,2050,0.0,0.0
+IL,geothermal,IGCC,False,2050,0.0,0.0
+IL,geothermal,conv,True,2050,0.0,0.0
+IL,geothermal,conv,False,2050,0.0,0.0
+IL,geothermal,PC,True,2050,0.0,0.0
+IL,geothermal,PC,False,2050,0.0,0.0
+IL,geothermal,NGCC,True,2050,0.0,0.0
+IL,geothermal,NGCC,False,2050,0.0,0.0
+IL,geothermal,NA - renewable,True,2050,0.0,0.0
+IL,geothermal,NA - renewable,False,2050,0.0,0.0
+IL,geothermal,NA - refined liquids,True,2050,0.0,0.0
+IL,geothermal,NA - refined liquids,False,2050,0.0,0.0
+IL,geothermal,NA - gas (ST),True,2050,0.0,0.0
+IL,geothermal,NA - gas (ST),False,2050,0.0,0.0
+IL,geothermal,NA - nuclear,True,2050,0.0,0.0
+IL,geothermal,NA - nuclear,False,2050,0.0,0.0
+IL,geothermal,NA - geothermal,True,2050,0.0,0.0
+IL,geothermal,NA - geothermal,False,2050,0.0,0.0
+NJ,biomass,IGCC,True,2050,0.00591934589,1.6442627472222222
+NJ,biomass,IGCC,False,2050,0.0014200807119999,0.39446686444441664
+NJ,biomass,conv,True,2050,0.026936083029999898,7.482245286111082
+NJ,biomass,conv,False,2050,0.0019602341415,0.54450948375
+NJ,biomass,PC,True,2050,0.0,0.0
+NJ,biomass,PC,False,2050,0.0,0.0
+NJ,biomass,NGCC,True,2050,0.0,0.0
+NJ,biomass,NGCC,False,2050,0.0,0.0
+NJ,biomass,NA - renewable,True,2050,0.0,0.0
+NJ,biomass,NA - renewable,False,2050,0.0,0.0
+NJ,biomass,NA - refined liquids,True,2050,0.0,0.0
+NJ,biomass,NA - refined liquids,False,2050,0.0,0.0
+NJ,biomass,NA - gas (ST),True,2050,0.0,0.0
+NJ,biomass,NA - gas (ST),False,2050,0.0,0.0
+NJ,biomass,NA - nuclear,True,2050,0.0,0.0
+NJ,biomass,NA - nuclear,False,2050,0.0,0.0
+NJ,biomass,NA - geothermal,True,2050,0.0,0.0
+NJ,biomass,NA - geothermal,False,2050,0.0,0.0
+NJ,coal,IGCC,True,2050,0.0042557554,1.1821542777777778
+NJ,coal,IGCC,False,2050,0.0,0.0
+NJ,coal,conv,True,2050,0.0,0.0
+NJ,coal,conv,False,2050,0.0,0.0
+NJ,coal,PC,True,2050,0.0157285361,4.369037805555555
+NJ,coal,PC,False,2050,0.0,0.0
+NJ,coal,NGCC,True,2050,0.0,0.0
+NJ,coal,NGCC,False,2050,0.0,0.0
+NJ,coal,NA - renewable,True,2050,0.0,0.0
+NJ,coal,NA - renewable,False,2050,0.0,0.0
+NJ,coal,NA - refined liquids,True,2050,0.0,0.0
+NJ,coal,NA - refined liquids,False,2050,0.0,0.0
+NJ,coal,NA - gas (ST),True,2050,0.0,0.0
+NJ,coal,NA - gas (ST),False,2050,0.0,0.0
+NJ,coal,NA - nuclear,True,2050,0.0,0.0
+NJ,coal,NA - nuclear,False,2050,0.0,0.0
+NJ,coal,NA - geothermal,True,2050,0.0,0.0
+NJ,coal,NA - geothermal,False,2050,0.0,0.0
+NJ,gas,IGCC,True,2050,0.0,0.0
+NJ,gas,IGCC,False,2050,0.0,0.0
+NJ,gas,conv,True,2050,0.0,0.0
+NJ,gas,conv,False,2050,0.0,0.0
+NJ,gas,PC,True,2050,0.0,0.0
+NJ,gas,PC,False,2050,0.0,0.0
+NJ,gas,NGCC,True,2050,0.029322396745,8.145110206944445
+NJ,gas,NGCC,False,2050,0.046426722561,12.8963118225
+NJ,gas,NA - renewable,True,2050,0.0,0.0
+NJ,gas,NA - renewable,False,2050,0.0,0.0
+NJ,gas,NA - refined liquids,True,2050,0.0,0.0
+NJ,gas,NA - refined liquids,False,2050,0.0,0.0
+NJ,gas,NA - gas (ST),True,2050,0.0,0.0
+NJ,gas,NA - gas (ST),False,2050,3.873991e-05,0.010761086111111111
+NJ,gas,NA - nuclear,True,2050,0.0,0.0
+NJ,gas,NA - nuclear,False,2050,0.0,0.0
+NJ,gas,NA - geothermal,True,2050,0.0,0.0
+NJ,gas,NA - geothermal,False,2050,0.0,0.0
+NJ,hydro,IGCC,True,2050,0.0,0.0
+NJ,hydro,IGCC,False,2050,0.0,0.0
+NJ,hydro,conv,True,2050,0.0,0.0
+NJ,hydro,conv,False,2050,0.0,0.0
+NJ,hydro,PC,True,2050,0.0,0.0
+NJ,hydro,PC,False,2050,0.0,0.0
+NJ,hydro,NGCC,True,2050,0.0,0.0
+NJ,hydro,NGCC,False,2050,0.0,0.0
+NJ,hydro,NA - renewable,True,2050,0.0,0.0
+NJ,hydro,NA - renewable,False,2050,5.7e-05,0.015833333333333335
+NJ,hydro,NA - refined liquids,True,2050,0.0,0.0
+NJ,hydro,NA - refined liquids,False,2050,0.0,0.0
+NJ,hydro,NA - gas (ST),True,2050,0.0,0.0
+NJ,hydro,NA - gas (ST),False,2050,0.0,0.0
+NJ,hydro,NA - nuclear,True,2050,0.0,0.0
+NJ,hydro,NA - nuclear,False,2050,0.0,0.0
+NJ,hydro,NA - geothermal,True,2050,0.0,0.0
+NJ,hydro,NA - geothermal,False,2050,0.0,0.0
+NJ,refined liquids,IGCC,True,2050,0.0,0.0
+NJ,refined liquids,IGCC,False,2050,0.0,0.0
+NJ,refined liquids,conv,True,2050,0.0,0.0
+NJ,refined liquids,conv,False,2050,0.0,0.0
+NJ,refined liquids,PC,True,2050,0.0,0.0
+NJ,refined liquids,PC,False,2050,0.0,0.0
+NJ,refined liquids,NGCC,True,2050,0.0,0.0
+NJ,refined liquids,NGCC,False,2050,0.0,0.0
+NJ,refined liquids,NA - renewable,True,2050,0.0,0.0
+NJ,refined liquids,NA - renewable,False,2050,0.0,0.0
+NJ,refined liquids,NA - refined liquids,True,2050,0.0,0.0
+NJ,refined liquids,NA - refined liquids,False,2050,7.14719e-06,0.0019853305555555555
+NJ,refined liquids,NA - gas (ST),True,2050,0.0,0.0
+NJ,refined liquids,NA - gas (ST),False,2050,0.0,0.0
+NJ,refined liquids,NA - nuclear,True,2050,0.0,0.0
+NJ,refined liquids,NA - nuclear,False,2050,0.0,0.0
+NJ,refined liquids,NA - geothermal,True,2050,0.0,0.0
+NJ,refined liquids,NA - geothermal,False,2050,0.0,0.0
+NJ,solar,IGCC,True,2050,0.0,0.0
+NJ,solar,IGCC,False,2050,0.0,0.0
+NJ,solar,conv,True,2050,0.0,0.0
+NJ,solar,conv,False,2050,0.0,0.0
+NJ,solar,PC,True,2050,0.0,0.0
+NJ,solar,PC,False,2050,0.0,0.0
+NJ,solar,NGCC,True,2050,0.0,0.0
+NJ,solar,NGCC,False,2050,0.0,0.0
+NJ,solar,NA - renewable,True,2050,0.0,0.0
+NJ,solar,NA - renewable,False,2050,0.10045880360000001,27.905223222222222
+NJ,solar,NA - refined liquids,True,2050,0.0,0.0
+NJ,solar,NA - refined liquids,False,2050,0.0,0.0
+NJ,solar,NA - gas (ST),True,2050,0.0,0.0
+NJ,solar,NA - gas (ST),False,2050,0.0,0.0
+NJ,solar,NA - nuclear,True,2050,0.0,0.0
+NJ,solar,NA - nuclear,False,2050,0.0,0.0
+NJ,solar,NA - geothermal,True,2050,0.0,0.0
+NJ,solar,NA - geothermal,False,2050,0.0,0.0
+NJ,wind,IGCC,True,2050,0.0,0.0
+NJ,wind,IGCC,False,2050,0.0,0.0
+NJ,wind,conv,True,2050,0.0,0.0
+NJ,wind,conv,False,2050,0.0,0.0
+NJ,wind,PC,True,2050,0.0,0.0
+NJ,wind,PC,False,2050,0.0,0.0
+NJ,wind,NGCC,True,2050,0.0,0.0
+NJ,wind,NGCC,False,2050,0.0,0.0
+NJ,wind,NA - renewable,True,2050,0.0,0.0
+NJ,wind,NA - renewable,False,2050,0.06019783886999999,16.72162190833333
+NJ,wind,NA - refined liquids,True,2050,0.0,0.0
+NJ,wind,NA - refined liquids,False,2050,0.0,0.0
+NJ,wind,NA - gas (ST),True,2050,0.0,0.0
+NJ,wind,NA - gas (ST),False,2050,0.0,0.0
+NJ,wind,NA - nuclear,True,2050,0.0,0.0
+NJ,wind,NA - nuclear,False,2050,0.0,0.0
+NJ,wind,NA - geothermal,True,2050,0.0,0.0
+NJ,wind,NA - geothermal,False,2050,0.0,0.0
+NJ,nuclear,IGCC,True,2050,0.0,0.0
+NJ,nuclear,IGCC,False,2050,0.0,0.0
+NJ,nuclear,conv,True,2050,0.0,0.0
+NJ,nuclear,conv,False,2050,0.0,0.0
+NJ,nuclear,PC,True,2050,0.0,0.0
+NJ,nuclear,PC,False,2050,0.0,0.0
+NJ,nuclear,NGCC,True,2050,0.0,0.0
+NJ,nuclear,NGCC,False,2050,0.0,0.0
+NJ,nuclear,NA - renewable,True,2050,0.0,0.0
+NJ,nuclear,NA - renewable,False,2050,0.0,0.0
+NJ,nuclear,NA - refined liquids,True,2050,0.0,0.0
+NJ,nuclear,NA - refined liquids,False,2050,0.0,0.0
+NJ,nuclear,NA - gas (ST),True,2050,0.0,0.0
+NJ,nuclear,NA - gas (ST),False,2050,0.0,0.0
+NJ,nuclear,NA - nuclear,True,2050,0.0,0.0
+NJ,nuclear,NA - nuclear,False,2050,0.041201831,11.444953055555557
+NJ,nuclear,NA - geothermal,True,2050,0.0,0.0
+NJ,nuclear,NA - geothermal,False,2050,0.0,0.0
+NJ,geothermal,IGCC,True,2050,0.0,0.0
+NJ,geothermal,IGCC,False,2050,0.0,0.0
+NJ,geothermal,conv,True,2050,0.0,0.0
+NJ,geothermal,conv,False,2050,0.0,0.0
+NJ,geothermal,PC,True,2050,0.0,0.0
+NJ,geothermal,PC,False,2050,0.0,0.0
+NJ,geothermal,NGCC,True,2050,0.0,0.0
+NJ,geothermal,NGCC,False,2050,0.0,0.0
+NJ,geothermal,NA - renewable,True,2050,0.0,0.0
+NJ,geothermal,NA - renewable,False,2050,0.0,0.0
+NJ,geothermal,NA - refined liquids,True,2050,0.0,0.0
+NJ,geothermal,NA - refined liquids,False,2050,0.0,0.0
+NJ,geothermal,NA - gas (ST),True,2050,0.0,0.0
+NJ,geothermal,NA - gas (ST),False,2050,0.0,0.0
+NJ,geothermal,NA - nuclear,True,2050,0.0,0.0
+NJ,geothermal,NA - nuclear,False,2050,0.0,0.0
+NJ,geothermal,NA - geothermal,True,2050,0.0,0.0
+NJ,geothermal,NA - geothermal,False,2050,0.0,0.0
+PA,biomass,IGCC,True,2050,0.0177980075,4.943890972222222
+PA,biomass,IGCC,False,2050,0.004131504990000001,1.147640275
+PA,biomass,conv,True,2050,0.0822525702,22.847936166666667
+PA,biomass,conv,False,2050,0.00570222153,1.583950425
+PA,biomass,PC,True,2050,0.0,0.0
+PA,biomass,PC,False,2050,0.0,0.0
+PA,biomass,NGCC,True,2050,0.0,0.0
+PA,biomass,NGCC,False,2050,0.0,0.0
+PA,biomass,NA - renewable,True,2050,0.0,0.0
+PA,biomass,NA - renewable,False,2050,0.0,0.0
+PA,biomass,NA - refined liquids,True,2050,0.0,0.0
+PA,biomass,NA - refined liquids,False,2050,0.0,0.0
+PA,biomass,NA - gas (ST),True,2050,0.0,0.0
+PA,biomass,NA - gas (ST),False,2050,0.0,0.0
+PA,biomass,NA - nuclear,True,2050,0.0,0.0
+PA,biomass,NA - nuclear,False,2050,0.0,0.0
+PA,biomass,NA - geothermal,True,2050,0.0,0.0
+PA,biomass,NA - geothermal,False,2050,0.0,0.0
+PA,coal,IGCC,True,2050,0.013357584999999998,3.7104402777777774
+PA,coal,IGCC,False,2050,0.0,0.0
+PA,coal,conv,True,2050,0.0,0.0
+PA,coal,conv,False,2050,0.0,0.0
+PA,coal,PC,True,2050,0.049501596,13.750443333333333
+PA,coal,PC,False,2050,0.0006433435000000001,0.1787065277777778
+PA,coal,NGCC,True,2050,0.0,0.0
+PA,coal,NGCC,False,2050,0.0,0.0
+PA,coal,NA - renewable,True,2050,0.0,0.0
+PA,coal,NA - renewable,False,2050,0.0,0.0
+PA,coal,NA - refined liquids,True,2050,0.0,0.0
+PA,coal,NA - refined liquids,False,2050,0.0,0.0
+PA,coal,NA - gas (ST),True,2050,0.0,0.0
+PA,coal,NA - gas (ST),False,2050,0.0,0.0
+PA,coal,NA - nuclear,True,2050,0.0,0.0
+PA,coal,NA - nuclear,False,2050,0.0,0.0
+PA,coal,NA - geothermal,True,2050,0.0,0.0
+PA,coal,NA - geothermal,False,2050,0.0,0.0
+PA,gas,IGCC,True,2050,0.0,0.0
+PA,gas,IGCC,False,2050,0.0,0.0
+PA,gas,conv,True,2050,0.0,0.0
+PA,gas,conv,False,2050,0.0,0.0
+PA,gas,PC,True,2050,0.0,0.0
+PA,gas,PC,False,2050,0.0,0.0
+PA,gas,NGCC,True,2050,0.1031440859096,28.65113497488889
+PA,gas,NGCC,False,2050,0.16465837975937,45.73843882204722
+PA,gas,NA - renewable,True,2050,0.0,0.0
+PA,gas,NA - renewable,False,2050,0.0,0.0
+PA,gas,NA - refined liquids,True,2050,0.0,0.0
+PA,gas,NA - refined liquids,False,2050,0.0,0.0
+PA,gas,NA - gas (ST),True,2050,0.0,0.0
+PA,gas,NA - gas (ST),False,2050,0.00027011449787,0.07503180496388889
+PA,gas,NA - nuclear,True,2050,0.0,0.0
+PA,gas,NA - nuclear,False,2050,0.0,0.0
+PA,gas,NA - geothermal,True,2050,0.0,0.0
+PA,gas,NA - geothermal,False,2050,0.0,0.0
+PA,hydro,IGCC,True,2050,0.0,0.0
+PA,hydro,IGCC,False,2050,0.0,0.0
+PA,hydro,conv,True,2050,0.0,0.0
+PA,hydro,conv,False,2050,0.0,0.0
+PA,hydro,PC,True,2050,0.0,0.0
+PA,hydro,PC,False,2050,0.0,0.0
+PA,hydro,NGCC,True,2050,0.0,0.0
+PA,hydro,NGCC,False,2050,0.0,0.0
+PA,hydro,NA - renewable,True,2050,0.0,0.0
+PA,hydro,NA - renewable,False,2050,0.0099047,2.7513055555555557
+PA,hydro,NA - refined liquids,True,2050,0.0,0.0
+PA,hydro,NA - refined liquids,False,2050,0.0,0.0
+PA,hydro,NA - gas (ST),True,2050,0.0,0.0
+PA,hydro,NA - gas (ST),False,2050,0.0,0.0
+PA,hydro,NA - nuclear,True,2050,0.0,0.0
+PA,hydro,NA - nuclear,False,2050,0.0,0.0
+PA,hydro,NA - geothermal,True,2050,0.0,0.0
+PA,hydro,NA - geothermal,False,2050,0.0,0.0
+PA,refined liquids,IGCC,True,2050,0.0,0.0
+PA,refined liquids,IGCC,False,2050,0.0,0.0
+PA,refined liquids,conv,True,2050,0.0,0.0
+PA,refined liquids,conv,False,2050,0.0,0.0
+PA,refined liquids,PC,True,2050,0.0,0.0
+PA,refined liquids,PC,False,2050,0.0,0.0
+PA,refined liquids,NGCC,True,2050,0.0,0.0
+PA,refined liquids,NGCC,False,2050,0.0,0.0
+PA,refined liquids,NA - renewable,True,2050,0.0,0.0
+PA,refined liquids,NA - renewable,False,2050,0.0,0.0
+PA,refined liquids,NA - refined liquids,True,2050,0.0,0.0
+PA,refined liquids,NA - refined liquids,False,2050,3.55648e-05,0.009879111111111111
+PA,refined liquids,NA - gas (ST),True,2050,0.0,0.0
+PA,refined liquids,NA - gas (ST),False,2050,0.0,0.0
+PA,refined liquids,NA - nuclear,True,2050,0.0,0.0
+PA,refined liquids,NA - nuclear,False,2050,0.0,0.0
+PA,refined liquids,NA - geothermal,True,2050,0.0,0.0
+PA,refined liquids,NA - geothermal,False,2050,0.0,0.0
+PA,solar,IGCC,True,2050,0.0,0.0
+PA,solar,IGCC,False,2050,0.0,0.0
+PA,solar,conv,True,2050,0.0,0.0
+PA,solar,conv,False,2050,0.0,0.0
+PA,solar,PC,True,2050,0.0,0.0
+PA,solar,PC,False,2050,0.0,0.0
+PA,solar,NGCC,True,2050,0.0,0.0
+PA,solar,NGCC,False,2050,0.0,0.0
+PA,solar,NA - renewable,True,2050,0.0,0.0
+PA,solar,NA - renewable,False,2050,0.401631683,111.5643563888889
+PA,solar,NA - refined liquids,True,2050,0.0,0.0
+PA,solar,NA - refined liquids,False,2050,0.0,0.0
+PA,solar,NA - gas (ST),True,2050,0.0,0.0
+PA,solar,NA - gas (ST),False,2050,0.0,0.0
+PA,solar,NA - nuclear,True,2050,0.0,0.0
+PA,solar,NA - nuclear,False,2050,0.0,0.0
+PA,solar,NA - geothermal,True,2050,0.0,0.0
+PA,solar,NA - geothermal,False,2050,0.0,0.0
+PA,wind,IGCC,True,2050,0.0,0.0
+PA,wind,IGCC,False,2050,0.0,0.0
+PA,wind,conv,True,2050,0.0,0.0
+PA,wind,conv,False,2050,0.0,0.0
+PA,wind,PC,True,2050,0.0,0.0
+PA,wind,PC,False,2050,0.0,0.0
+PA,wind,NGCC,True,2050,0.0,0.0
+PA,wind,NGCC,False,2050,0.0,0.0
+PA,wind,NA - renewable,True,2050,0.0,0.0
+PA,wind,NA - renewable,False,2050,0.37777535,104.93759722222222
+PA,wind,NA - refined liquids,True,2050,0.0,0.0
+PA,wind,NA - refined liquids,False,2050,0.0,0.0
+PA,wind,NA - gas (ST),True,2050,0.0,0.0
+PA,wind,NA - gas (ST),False,2050,0.0,0.0
+PA,wind,NA - nuclear,True,2050,0.0,0.0
+PA,wind,NA - nuclear,False,2050,0.0,0.0
+PA,wind,NA - geothermal,True,2050,0.0,0.0
+PA,wind,NA - geothermal,False,2050,0.0,0.0
+PA,nuclear,IGCC,True,2050,0.0,0.0
+PA,nuclear,IGCC,False,2050,0.0,0.0
+PA,nuclear,conv,True,2050,0.0,0.0
+PA,nuclear,conv,False,2050,0.0,0.0
+PA,nuclear,PC,True,2050,0.0,0.0
+PA,nuclear,PC,False,2050,0.0,0.0
+PA,nuclear,NGCC,True,2050,0.0,0.0
+PA,nuclear,NGCC,False,2050,0.0,0.0
+PA,nuclear,NA - renewable,True,2050,0.0,0.0
+PA,nuclear,NA - renewable,False,2050,0.0,0.0
+PA,nuclear,NA - refined liquids,True,2050,0.0,0.0
+PA,nuclear,NA - refined liquids,False,2050,0.0,0.0
+PA,nuclear,NA - gas (ST),True,2050,0.0,0.0
+PA,nuclear,NA - gas (ST),False,2050,0.0,0.0
+PA,nuclear,NA - nuclear,True,2050,0.0,0.0
+PA,nuclear,NA - nuclear,False,2050,0.1280347,35.565194444444444
+PA,nuclear,NA - geothermal,True,2050,0.0,0.0
+PA,nuclear,NA - geothermal,False,2050,0.0,0.0
+PA,geothermal,IGCC,True,2050,0.0,0.0
+PA,geothermal,IGCC,False,2050,0.0,0.0
+PA,geothermal,conv,True,2050,0.0,0.0
+PA,geothermal,conv,False,2050,0.0,0.0
+PA,geothermal,PC,True,2050,0.0,0.0
+PA,geothermal,PC,False,2050,0.0,0.0
+PA,geothermal,NGCC,True,2050,0.0,0.0
+PA,geothermal,NGCC,False,2050,0.0,0.0
+PA,geothermal,NA - renewable,True,2050,0.0,0.0
+PA,geothermal,NA - renewable,False,2050,0.0,0.0
+PA,geothermal,NA - refined liquids,True,2050,0.0,0.0
+PA,geothermal,NA - refined liquids,False,2050,0.0,0.0
+PA,geothermal,NA - gas (ST),True,2050,0.0,0.0
+PA,geothermal,NA - gas (ST),False,2050,0.0,0.0
+PA,geothermal,NA - nuclear,True,2050,0.0,0.0
+PA,geothermal,NA - nuclear,False,2050,0.0,0.0
+PA,geothermal,NA - geothermal,True,2050,0.0,0.0
+PA,geothermal,NA - geothermal,False,2050,0.0,0.0
+TX,biomass,IGCC,True,2050,0.030770638399999897,8.547399555555527
+TX,biomass,IGCC,False,2050,0.005340320309999999,1.4834223083333329
+TX,biomass,conv,True,2050,0.1429139845999999,39.698329055555526
+TX,biomass,conv,False,2050,0.0051737773,1.437160361111111
+TX,biomass,PC,True,2050,0.0,0.0
+TX,biomass,PC,False,2050,0.0,0.0
+TX,biomass,NGCC,True,2050,0.0,0.0
+TX,biomass,NGCC,False,2050,0.0,0.0
+TX,biomass,NA - renewable,True,2050,0.0,0.0
+TX,biomass,NA - renewable,False,2050,0.0,0.0
+TX,biomass,NA - refined liquids,True,2050,0.0,0.0
+TX,biomass,NA - refined liquids,False,2050,0.0,0.0
+TX,biomass,NA - gas (ST),True,2050,0.0,0.0
+TX,biomass,NA - gas (ST),False,2050,0.0,0.0
+TX,biomass,NA - nuclear,True,2050,0.0,0.0
+TX,biomass,NA - nuclear,False,2050,0.0,0.0
+TX,biomass,NA - geothermal,True,2050,0.0,0.0
+TX,biomass,NA - geothermal,False,2050,0.0,0.0
+TX,coal,IGCC,True,2050,0.021187552599999798,5.885431277777721
+TX,coal,IGCC,False,2050,0.0,0.0
+TX,coal,conv,True,2050,0.0,0.0
+TX,coal,conv,False,2050,0.0,0.0
+TX,coal,PC,True,2050,0.08904069499999981,24.733526388888833
+TX,coal,PC,False,2050,0.0006429672900000001,0.17860202500000003
+TX,coal,NGCC,True,2050,0.0,0.0
+TX,coal,NGCC,False,2050,0.0,0.0
+TX,coal,NA - renewable,True,2050,0.0,0.0
+TX,coal,NA - renewable,False,2050,0.0,0.0
+TX,coal,NA - refined liquids,True,2050,0.0,0.0
+TX,coal,NA - refined liquids,False,2050,0.0,0.0
+TX,coal,NA - gas (ST),True,2050,0.0,0.0
+TX,coal,NA - gas (ST),False,2050,0.0,0.0
+TX,coal,NA - nuclear,True,2050,0.0,0.0
+TX,coal,NA - nuclear,False,2050,0.0,0.0
+TX,coal,NA - geothermal,True,2050,0.0,0.0
+TX,coal,NA - geothermal,False,2050,0.0,0.0
+TX,gas,IGCC,True,2050,0.0,0.0
+TX,gas,IGCC,False,2050,0.0,0.0
+TX,gas,conv,True,2050,0.0,0.0
+TX,gas,conv,False,2050,0.0,0.0
+TX,gas,PC,True,2050,0.0,0.0
+TX,gas,PC,False,2050,0.0,0.0
+TX,gas,NGCC,True,2050,0.23822606989710993,66.17390830475276
+TX,gas,NGCC,False,2050,0.2665720469148999,74.0477908096944
+TX,gas,NA - renewable,True,2050,0.0,0.0
+TX,gas,NA - renewable,False,2050,0.0,0.0
+TX,gas,NA - refined liquids,True,2050,0.0,0.0
+TX,gas,NA - refined liquids,False,2050,0.0,0.0
+TX,gas,NA - gas (ST),True,2050,0.0,0.0
+TX,gas,NA - gas (ST),False,2050,0.00048880235608,0.13577843224444444
+TX,gas,NA - nuclear,True,2050,0.0,0.0
+TX,gas,NA - nuclear,False,2050,0.0,0.0
+TX,gas,NA - geothermal,True,2050,0.0,0.0
+TX,gas,NA - geothermal,False,2050,0.0,0.0
+TX,hydro,IGCC,True,2050,0.0,0.0
+TX,hydro,IGCC,False,2050,0.0,0.0
+TX,hydro,conv,True,2050,0.0,0.0
+TX,hydro,conv,False,2050,0.0,0.0
+TX,hydro,PC,True,2050,0.0,0.0
+TX,hydro,PC,False,2050,0.0,0.0
+TX,hydro,NGCC,True,2050,0.0,0.0
+TX,hydro,NGCC,False,2050,0.0,0.0
+TX,hydro,NA - renewable,True,2050,0.0,0.0
+TX,hydro,NA - renewable,False,2050,0.0039973,1.110361111111111
+TX,hydro,NA - refined liquids,True,2050,0.0,0.0
+TX,hydro,NA - refined liquids,False,2050,0.0,0.0
+TX,hydro,NA - gas (ST),True,2050,0.0,0.0
+TX,hydro,NA - gas (ST),False,2050,0.0,0.0
+TX,hydro,NA - nuclear,True,2050,0.0,0.0
+TX,hydro,NA - nuclear,False,2050,0.0,0.0
+TX,hydro,NA - geothermal,True,2050,0.0,0.0
+TX,hydro,NA - geothermal,False,2050,0.0,0.0
+TX,refined liquids,IGCC,True,2050,0.0,0.0
+TX,refined liquids,IGCC,False,2050,0.0,0.0
+TX,refined liquids,conv,True,2050,0.0,0.0
+TX,refined liquids,conv,False,2050,0.0,0.0
+TX,refined liquids,PC,True,2050,0.0,0.0
+TX,refined liquids,PC,False,2050,0.0,0.0
+TX,refined liquids,NGCC,True,2050,0.0,0.0
+TX,refined liquids,NGCC,False,2050,0.0,0.0
+TX,refined liquids,NA - renewable,True,2050,0.0,0.0
+TX,refined liquids,NA - renewable,False,2050,0.0,0.0
+TX,refined liquids,NA - refined liquids,True,2050,0.0,0.0
+TX,refined liquids,NA - refined liquids,False,2050,6.097699999999999e-06,0.0016938055555555554
+TX,refined liquids,NA - gas (ST),True,2050,0.0,0.0
+TX,refined liquids,NA - gas (ST),False,2050,0.0,0.0
+TX,refined liquids,NA - nuclear,True,2050,0.0,0.0
+TX,refined liquids,NA - nuclear,False,2050,0.0,0.0
+TX,refined liquids,NA - geothermal,True,2050,0.0,0.0
+TX,refined liquids,NA - geothermal,False,2050,0.0,0.0
+TX,solar,IGCC,True,2050,0.0,0.0
+TX,solar,IGCC,False,2050,0.0,0.0
+TX,solar,conv,True,2050,0.0,0.0
+TX,solar,conv,False,2050,0.0,0.0
+TX,solar,PC,True,2050,0.0,0.0
+TX,solar,PC,False,2050,0.0,0.0
+TX,solar,NGCC,True,2050,0.0,0.0
+TX,solar,NGCC,False,2050,0.0,0.0
+TX,solar,NA - renewable,True,2050,0.0,0.0
+TX,solar,NA - renewable,False,2050,1.0505477366,291.8188157222222
+TX,solar,NA - refined liquids,True,2050,0.0,0.0
+TX,solar,NA - refined liquids,False,2050,0.0,0.0
+TX,solar,NA - gas (ST),True,2050,0.0,0.0
+TX,solar,NA - gas (ST),False,2050,0.0,0.0
+TX,solar,NA - nuclear,True,2050,0.0,0.0
+TX,solar,NA - nuclear,False,2050,0.0,0.0
+TX,solar,NA - geothermal,True,2050,0.0,0.0
+TX,solar,NA - geothermal,False,2050,0.0,0.0
+TX,wind,IGCC,True,2050,0.0,0.0
+TX,wind,IGCC,False,2050,0.0,0.0
+TX,wind,conv,True,2050,0.0,0.0
+TX,wind,conv,False,2050,0.0,0.0
+TX,wind,PC,True,2050,0.0,0.0
+TX,wind,PC,False,2050,0.0,0.0
+TX,wind,NGCC,True,2050,0.0,0.0
+TX,wind,NGCC,False,2050,0.0,0.0
+TX,wind,NA - renewable,True,2050,0.0,0.0
+TX,wind,NA - renewable,False,2050,1.0895807679999998,302.6613244444444
+TX,wind,NA - refined liquids,True,2050,0.0,0.0
+TX,wind,NA - refined liquids,False,2050,0.0,0.0
+TX,wind,NA - gas (ST),True,2050,0.0,0.0
+TX,wind,NA - gas (ST),False,2050,0.0,0.0
+TX,wind,NA - nuclear,True,2050,0.0,0.0
+TX,wind,NA - nuclear,False,2050,0.0,0.0
+TX,wind,NA - geothermal,True,2050,0.0,0.0
+TX,wind,NA - geothermal,False,2050,0.0,0.0
+TX,nuclear,IGCC,True,2050,0.0,0.0
+TX,nuclear,IGCC,False,2050,0.0,0.0
+TX,nuclear,conv,True,2050,0.0,0.0
+TX,nuclear,conv,False,2050,0.0,0.0
+TX,nuclear,PC,True,2050,0.0,0.0
+TX,nuclear,PC,False,2050,0.0,0.0
+TX,nuclear,NGCC,True,2050,0.0,0.0
+TX,nuclear,NGCC,False,2050,0.0,0.0
+TX,nuclear,NA - renewable,True,2050,0.0,0.0
+TX,nuclear,NA - renewable,False,2050,0.0,0.0
+TX,nuclear,NA - refined liquids,True,2050,0.0,0.0
+TX,nuclear,NA - refined liquids,False,2050,0.0,0.0
+TX,nuclear,NA - gas (ST),True,2050,0.0,0.0
+TX,nuclear,NA - gas (ST),False,2050,0.0,0.0
+TX,nuclear,NA - nuclear,True,2050,0.0,0.0
+TX,nuclear,NA - nuclear,False,2050,0.1645812999999999,45.71702777777775
+TX,nuclear,NA - geothermal,True,2050,0.0,0.0
+TX,nuclear,NA - geothermal,False,2050,0.0,0.0
+TX,geothermal,IGCC,True,2050,0.0,0.0
+TX,geothermal,IGCC,False,2050,0.0,0.0
+TX,geothermal,conv,True,2050,0.0,0.0
+TX,geothermal,conv,False,2050,0.0,0.0
+TX,geothermal,PC,True,2050,0.0,0.0
+TX,geothermal,PC,False,2050,0.0,0.0
+TX,geothermal,NGCC,True,2050,0.0,0.0
+TX,geothermal,NGCC,False,2050,0.0,0.0
+TX,geothermal,NA - renewable,True,2050,0.0,0.0
+TX,geothermal,NA - renewable,False,2050,0.0,0.0
+TX,geothermal,NA - refined liquids,True,2050,0.0,0.0
+TX,geothermal,NA - refined liquids,False,2050,0.0,0.0
+TX,geothermal,NA - gas (ST),True,2050,0.0,0.0
+TX,geothermal,NA - gas (ST),False,2050,0.0,0.0
+TX,geothermal,NA - nuclear,True,2050,0.0,0.0
+TX,geothermal,NA - nuclear,False,2050,0.0,0.0
+TX,geothermal,NA - geothermal,True,2050,0.0,0.0
+TX,geothermal,NA - geothermal,False,2050,0.0,0.0

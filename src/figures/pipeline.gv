@@ -1,0 +1,54 @@
+digraph G {
+    rankdir=TB;          // main line on rank 0, databases on rank 1 (below)
+    newrank=true;
+    splines=ortho;
+    nodesep=0.25;
+    ranksep=0.45;
+    compound=true;
+    fontname="Helvetica";
+    node [fontname="Helvetica", fontsize=11, shape=box, style="rounded,filled",
+          fillcolor="#f7f7f7", color="#444444", margin="0.12,0.07"];
+    edge [color="#444444", arrowsize=0.7];
+
+    // ---------- Main pipeline (single rank, fixed order) ----------
+    subgraph cluster_gen {
+        label="Proportional Generation Downsampling";
+        labeljust=l; style="rounded,dashed"; color="#888888"; fontsize=11;
+        A [label="Electricity generation\nby state and technology\n(GCAM-USA v8.2)"];
+        D [label="non-CCS and CCS\ngeneration per plant"];
+    }
+
+    subgraph cluster_health {
+        label="Linearized Health Damages";
+        labeljust=l; style="rounded,dashed"; color="#888888"; fontsize=11;
+        E [label=<non-CO2 pollutants<BR/>per plant>];
+        H [label="Health damages\nper plant"];
+    }
+
+    subgraph cluster_up {
+        label="Health Damage Upscaling";
+        labeljust=l; style="rounded,dashed"; color="#888888"; fontsize=11;
+        I [label="Health damages\nby state, pollutant,\nand technology"];
+    }
+
+    // ---------- Databases (cylinders) ----------
+    B [shape=cylinder, fillcolor="#e8f0fa", label="Generation shares\n(eGRID 2023)"];
+    F [shape=cylinder, fillcolor="#e8f0fa", label="Emission factors\n(Koorneef 2010,\nMcNeil 2026)"];
+    G [shape=cylinder, fillcolor="#e8f0fa", label="Gridded marginal\nhealth damages\n(ISRM)"];
+
+    // ---------- Rank control ----------
+    { rank=same; A; D; E; H; I; }      // main line: one row
+    { rank=same; B; F; G; }            // databases: one row below
+
+    // Main line (heavy, straight)
+    A -> D -> E -> H -> I [weight=100, penwidth=1.6];
+
+    // Databases below; edges declared downward, arrowheads reversed
+    // so they visually point up into the pipeline node
+    D -> B [weight=50, dir=back];
+    E -> F [weight=50, dir=back];
+    H -> G [weight=50, dir=back];
+
+    // Keep database order matching the pipeline order (left to right)
+    B -> F -> G [style=invis, weight=1];
+}

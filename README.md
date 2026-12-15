@@ -1,0 +1,72 @@
+# ChienZhangENE449FinalPaper
+
+Replication package for the ENE 449 final paper analyzing U.S. power-sector air-quality health damages under net-zero pathways (GCAM-USA + InMAP/ISRM) and post-capture NH₃ / emission-factor sensitivity.
+
+## Repository Structure
+
+```
+ChienZhangENE449FinalPaper/
+├── README.md
+├── reproduce.sh             # End-to-end reproduction script (tables + figures)
+├── data/
+│   ├── inputs/              # Emission factor tables, ISRM marginal values, plant locations, Census shapefiles
+│   └── gcam_outputs/        # Pre-computed GCAM-USA scenario outputs (S4, S5, S6) and CO2 trajectories
+├── src/
+│   ├── sensitivity/         # Python scripts computing paper sensitivity tables (2050, 48 states)
+│   ├── figures/             # MATLAB scripts generating Figures P1–P6 (+ pipeline.gv)
+│   ├── gcam_pipeline/       # Upstream Snakemake / SLURM scripts for GCAM-USA & ISRM processing (HPC)
+│   └── exploratory/         # Supporting diagnostic and state case-study plotting scripts
+└── results/
+    ├── tables/              # Generated CSV tables and markdown verification summaries
+    └── figures/             # Generated 300 DPI PNG figures (P1–P6) and figure text notes
+```
+
+## Requirements
+
+- **Tables (`src/sensitivity/`)**: Python 3.9+ with `numpy` and `pandas`.
+- **Figures (`src/figures/`)**: MATLAB (tested on R2023b; standard toolboxes only — shapefiles are parsed directly).
+- **Upstream GCAM/ISRM pipeline (`src/gcam_pipeline/`, optional)**: Not required to reproduce paper results; `data/gcam_outputs/` already contains the processed plant- and state-level outputs from the Princeton Adroit HPC run. Re-running from raw GCAM databases requires `gcamreader`, `geopandas`, `shapely`, and Snakemake on an environment with the GCAM 8.2 output database.
+
+## Quick Reproduction
+
+From the repository root:
+
+```bash
+./reproduce.sh
+```
+
+This runs the two Python sensitivity scripts followed by all six MATLAB figure scripts, populating `results/tables/` and `results/figures/`.
+
+### Step-by-Step Execution
+
+1. **Compute sensitivity tables:**
+   ```bash
+   python3 src/sensitivity/compute_paper_sensitivity.py
+   python3 src/sensitivity/compute_range_weighted_sensitivity.py
+   ```
+   *(Run `compute_paper_sensitivity.py` first; `compute_range_weighted_sensitivity.py` cross-checks against its outputs.)*
+
+2. **Generate paper figures (MATLAB):**
+   ```matlab
+   addpath('src/figures');
+   make_p1_sensitivity_koornneef_cesar1
+   make_p2_nh3_beccs_hotspot_map
+   make_p3_top5_states_generation_stacks
+   make_p4_range_weighted_sensitivity
+   make_p5_old_efs_trajectory
+   make_p6_damage_comparison
+   ```
+
+## Figure & Output Mapping
+
+| Output | Script | Key Inputs |
+|---|---|---|
+| `results/tables/national_sensitivity_2050.csv`, `state_sensitivity_factors_2050.csv`, `plant_nh3_beccs_mcneil_median_2050.csv`, `top5_states_generation_stacks_2050.csv`, `koornneef_high_minus_low_2050.csv` | `src/sensitivity/compute_paper_sensitivity.py` | `data/inputs/marginal_values.csv`, `data/gcam_outputs/emissions_and_damages_by_plant_S5_*.csv`, `aggregated_damages_by_state_and_tech_*.csv`, `aggregated_elec_gen_by_state_S5.csv` |
+| `results/tables/range_weighted_sensitivity_national_2050.csv`, `range_weighted_sensitivity_by_state_2050.csv` | `src/sensitivity/compute_range_weighted_sensitivity.py` | `data/inputs/marginal_values.csv`, `data/gcam_outputs/emissions_and_damages_by_plant_S5_low_gas_stack.csv` |
+| `results/figures/P1_sensitivity_koornneef_cesar1_core.png` | `src/figures/make_p1_sensitivity_koornneef_cesar1.m` | `national_sensitivity_2050.csv`, `range_weighted_sensitivity_national_2050.csv` |
+| `results/figures/P2_nh3_beccs_hotspot_map_core.png` | `src/figures/make_p2_nh3_beccs_hotspot_map.m` | `plant_nh3_beccs_mcneil_median_2050.csv`, `state_sensitivity_factors_2050.csv`, Census state/county `.zip` shapefiles |
+| `results/figures/P3_top5_states_generation_stacks_core.png` | `src/figures/make_p3_top5_states_generation_stacks.m` | `top5_states_generation_stacks_2050.csv`, `state_sensitivity_factors_2050.csv` |
+| `results/figures/P4_range_weighted_sensitivity_core.png` | `src/figures/make_p4_range_weighted_sensitivity.m` | `range_weighted_sensitivity_national_2050.csv` |
+| `results/figures/P5_old_efs_trajectory_core.png` (+ `results/tables/P5_old_efs_trajectory_2021_2050.csv`) | `src/figures/make_p5_old_efs_trajectory.m` | `data/gcam_outputs/aggregated_damages_by_state_and_tech_S*_low_gas_stack.csv`, `P5_co2_emissions_trajectory_2021_2050.csv` |
+| `results/figures/P6_damage_comparison_core.png` (+ `results/tables/P6_damage_trajectories_2021_2050.csv`, `P6_2050_pollutant_waterfall.csv`) | `src/figures/make_p6_damage_comparison.m` | `data/gcam_outputs/figure_data/state_tech_damages_S*_low_gas_stack.csv`, `aggregated_damages_by_state_and_tech_S*_low_gas_stack.csv` |
+| Pipeline architecture diagram source | `src/figures/pipeline.gv` | Graphviz `.gv` source |

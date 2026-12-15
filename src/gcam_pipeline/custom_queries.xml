@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<queries>
+    <queryGroup name="energy">
+        <queryGroup name="primary energy">
+            <supplyDemandQuery title="elec gen by tech, state generation sectors v2">
+                <axis1 name="technology">technology</axis1>
+                <axis2 name="Year">physical-output[@vintage]</axis2>
+                <xPath buildList="true" dataName="output" group="false" sumAll="false">*[@type='sector' and (@name='base load generation' or @name='intermediate generation' or @name='subpeak generation' or @name='peak generation')]/*[@type='subsector']/*[@type='subsector']/*[@type='technology']/*[@type='output']/physical-output/node()</xPath>
+                <comments/>
+            </supplyDemandQuery>
+        </queryGroup>
+    </queryGroup>
+    <queryGroup name="emissions">
+        <queryGroup name="CO2 emissions">
+            <emissionsQueryBuilder title="CO2 emissions by subsector (generation sectors only)">
+                <axis1 name="subsector">subsector</axis1>
+                <axis2 name="Year">emissions</axis2>
+                <xPath buildList="true" dataName="emissions" group="false" sumAll="false">*[@type = 'sector' and (@name='base load generation' or @name='intermediate generation' or @name='peak generation' or @name='subpeak generation')]/*[@type='subsector']//CO2/emissions/node()</xPath>
+                <comments/>
+            </emissionsQueryBuilder>
+        </queryGroup>
+    </queryGroup>
+</queries>

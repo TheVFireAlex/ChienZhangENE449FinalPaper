@@ -1,0 +1,12 @@
+technology,efficiency_2050,unit
+coal (conv pul),0.472,Unitless
+coal (conv pul CCS),0.432,Unitless
+coal (IGCC),0.504,Unitless
+coal (IGCC CCS),0.483,Unitless
+gas (steam/CT),0.425,Unitless
+gas (CC),0.632,Unitless
+gas (CC CCS),0.607,Unitless
+biomass (conv),0.332,Unitless
+biomass (conv CCS),0.298,Unitless
+biomass (IGCC),0.411,Unitless
+biomass (IGCC CCS),0.392,Unitless

@@ -12,13 +12,13 @@ function make_p5_old_efs_trajectory()
     if ~exist(outDir, 'dir'), mkdir(outDir); end
 
     years = [2021, 2025, 2030, 2035, 2040, 2045, 2050];
-    scenarios = {'S4', 'S5', 'S6'};
+    scenarioNames = {'Reference', 'NZ', 'NZLowCCS'};
     excludedStates = ["AK", "HI", "PR", "DC", "USA", ""];
-    damages = zeros(numel(scenarios), numel(years));
+    damages = zeros(numel(scenarioNames), numel(years));
 
-    for si = 1:numel(scenarios)
+    for si = 1:numel(scenarioNames)
         inputCsv = fullfile(dataDir, ...
-            sprintf('aggregated_damages_by_state_and_tech_%s_low_gas_stack.csv', scenarios{si}));
+            sprintf('aggregated_damages_by_state_and_tech_%s_low_gas_stack.csv', scenarioNames{si}));
         T = readtable(inputCsv, 'TextType', 'string', 'VariableNamingRule', 'preserve');
         state = strtrim(T.('State'));
         T = T(~ismember(state, excludedStates), :);
@@ -39,11 +39,11 @@ function make_p5_old_efs_trajectory()
     co2Emissions = [
         co2Table.Reference'
         co2Table.NZ'
-        co2Table.NZ_LowCCS'
+        co2Table.NZLowCCS'
     ];
 
     trajectory = table(years(:), damages(1, :)', damages(2, :)', damages(3, :)', ...
-        'VariableNames', {'Year', 'Reference', 'NZ', 'NZ_LowCCS'});
+        'VariableNames', {'Year', 'Reference', 'NZ', 'NZLowCCS'});
     writetable(trajectory, fullfile(numDir, 'P5_old_efs_trajectory_2021_2050.csv'));
 
     outPng = fullfile(outDir, 'P5_old_efs_trajectory_core.png');

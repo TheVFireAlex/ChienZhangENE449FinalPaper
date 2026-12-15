@@ -4,7 +4,7 @@ set -euo pipefail
 PIPELINE_DIR="src/gcam_pipeline"
 INPUT_DIR="data/inputs"
 OUTPUT_DIR="data/gcam_outputs"
-SCENARIOS=(S4 S5 S6)
+SCENARIOS=(Reference NZ NZLowCCS)
 
 if [[ -z "${GCAM_DB_DIR:-}" ]]; then
     echo "ERROR: Set GCAM_DB_DIR to the GCAM output directory containing the database and queries/." >&2
@@ -30,16 +30,21 @@ fi
 mkdir -p "$OUTPUT_DIR"
 for scenario in "${SCENARIOS[@]}"; do
     case "$scenario" in
-        S4) scenario_id="${GCAM_SCENARIO_S4:-}" ;;
-        S5) scenario_id="${GCAM_SCENARIO_S5:-}" ;;
-        S6) scenario_id="${GCAM_SCENARIO_S6:-}" ;;
+        Reference) scenario_id="${GCAM_REFERENCE_NAME:-}" ;;
+        NZ) scenario_id="${GCAM_NZ_NAME:-}" ;;
+        NZLowCCS) scenario_id="${GCAM_NZLOWCCS_NAME:-}" ;;
         *)
-            echo "ERROR: Unsupported scenario alias '$scenario'; use S4, S5, or S6." >&2
+            echo "ERROR: Unsupported scenario alias '$scenario'; use Reference, NZ, or NZLowCCS." >&2
             exit 1
             ;;
     esac
     if [[ -z "$scenario_id" ]]; then
-        echo "ERROR: Set GCAM_SCENARIO_$scenario to the exact scenario name in the GCAM database." >&2
+        case "$scenario" in
+            Reference) env_var="GCAM_REFERENCE_NAME" ;;
+            NZ) env_var="GCAM_NZ_NAME" ;;
+            NZLowCCS) env_var="GCAM_NZLOWCCS_NAME" ;;
+        esac
+        echo "ERROR: Set $env_var to the exact scenario name in the GCAM database." >&2
         exit 1
     fi
 done

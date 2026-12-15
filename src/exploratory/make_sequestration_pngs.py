@@ -9,7 +9,7 @@ if __name__ == "__main__":
     output_dir = Path(__file__).resolve().parents[2] / "results" / "figures"
     output_dir.mkdir(parents=True, exist_ok=True)
     # print(conn.listScenariosInDB())
-    df = gcam_utilities.get_query_df(conn, "CO2 sequestration by tech", scenarios=gcam_utilities.get_scenario_id("S5"), regions=gcam_utilities.STATES_GROUP, print_df_info=True)
+    df = gcam_utilities.get_query_df(conn, "CO2 sequestration by tech", scenarios=gcam_utilities.get_scenario_id("NZ"), regions=gcam_utilities.STATES_GROUP, print_df_info=True)
     df = df[df['Year'] == 2050]
     # take out only DAC from this and aggregate dac into one category
     df = df[df['subsector'] == "dac"]
@@ -18,7 +18,7 @@ if __name__ == "__main__":
     df = df.rename(columns={"value": "DAC"})
     print(df)
     #now, get fossil/biomass CCS
-    elec_df = gcam_utilities.get_query_df(conn, "CO2 sequestration by base load generation tech", scenarios=gcam_utilities.get_scenario_id("S5"), regions=gcam_utilities.STATES_GROUP, print_df_info=True)
+    elec_df = gcam_utilities.get_query_df(conn, "CO2 sequestration by base load generation tech", scenarios=gcam_utilities.get_scenario_id("NZ"), regions=gcam_utilities.STATES_GROUP, print_df_info=True)
     elec_df = elec_df[elec_df['Year'] == 2050]
 
     for (fuel, tech) in gcam_utilities.SECTOR_TECH_COMBOS:

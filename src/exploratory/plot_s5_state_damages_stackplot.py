@@ -33,7 +33,7 @@ def main() -> None:
         analysis_dir
         / "output"
         / "figure_data"
-        / "state_tech_damages_S5_low_gas_stack.csv"
+        / "state_tech_damages_NZ_low_gas_stack.csv"
     )
     damage_columns = {
         pollutant: {

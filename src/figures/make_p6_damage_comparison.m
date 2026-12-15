@@ -1,7 +1,7 @@
 function make_p6_damage_comparison()
 % MAKE_P6_DAMAGE_COMPARISON Figure P6: CMP-400 and McNeil median damages.
-%   Panel A: 2021-2050 national damage trajectories for S4, S5, and S6 with
-%            McNeil median amine NH3 and S5/S6 CMP-400 comparisons.
+%   Panel A: 2021-2050 Reference, NZ, and NZLowCCS damage trajectories with
+%            McNeil median amine NH3 and NZ/NZLowCCS CMP-400 comparisons.
 %   Panel B: 2050 pollutant damage bridge from NZ / Legacy to NZ / Median.
 %   Saves a 300 DPI PNG and the trajectory and waterfall source tables.
 
@@ -15,7 +15,7 @@ function make_p6_damage_comparison()
 
     years = [2021, 2025, 2030, 2035, 2040, 2045, 2050];
     excludedStates = ["AK", "HI", "PR", "DC", "USA", ""];
-    scenarioFiles = {'S4', 'S5', 'S6'};
+    scenarioFiles = {'Reference', 'NZ', 'NZLowCCS'};
     medianTotals = zeros(3, numel(years));
     figureData = cell(1, numel(scenarioFiles));
     for si = 1:numel(scenarioFiles)
@@ -31,9 +31,9 @@ function make_p6_damage_comparison()
             medianTotals(si, yi) = sum(figureData{si}.(col), 'omitnan') / 1e9;
         end
     end
-    s5FigureData = figureData{2};
+    nzFigureData = figureData{2};
 
-    cmpScenarios = {'S5', 'S6'};
+    cmpScenarios = {'NZ', 'NZLowCCS'};
     cmpTotals = zeros(numel(cmpScenarios), numel(years));
     for si = 1:numel(cmpScenarios)
         cmpTable = readtable( ...
@@ -48,14 +48,14 @@ function make_p6_damage_comparison()
             cmpTotals(si, yi) = sum(cmpTable.(cmpCol), 'omitnan') / 1e9;
         end
     end
-    s5CmpTotal = cmpTotals(1, :);
-    s6CmpTotal = cmpTotals(2, :);
-    s5MedianTotal = medianTotals(2, :);
+    nzCmpTotal = cmpTotals(1, :);
+    nzlowccsCmpTotal = cmpTotals(2, :);
+    nzMedianTotal = medianTotals(2, :);
 
     trajectory = table(years(:), medianTotals(1, :)', medianTotals(2, :)', ...
-        medianTotals(3, :)', s5CmpTotal(:), s6CmpTotal(:), ...
+        medianTotals(3, :)', nzCmpTotal(:), nzlowccsCmpTotal(:), ...
         'VariableNames', {'Year', 'Reference_Median', 'NZ_Median', ...
-        'NZ_LowCCS_Median', 'NZ_CMP', 'NZ_LowCCS_CMP'});
+        'NZLowCCS_Median', 'NZ_CMP', 'NZLowCCS_CMP'});
     writetable(trajectory, fullfile(numDir, 'P6_damage_trajectories_2021_2050.csv'));
 
     pollutants = {'SO2', 'NOx', 'PM2.5', 'NH3'};
@@ -68,13 +68,13 @@ function make_p6_damage_comparison()
         else
             mcneilCol = sprintf('%s Damages (2050) (new EFs) ($2011)', pollutant);
         end
-        oldDamage = sum(s5FigureData.(oldCol), 'omitnan');
-        mcneilDamage = sum(s5FigureData.(mcneilCol), 'omitnan');
+        oldDamage = sum(nzFigureData.(oldCol), 'omitnan');
+        mcneilDamage = sum(nzFigureData.(mcneilCol), 'omitnan');
         pollutantDeltas(pi) = (mcneilDamage - oldDamage) / 1e9;
     end
 
-    startTotal = sum(s5FigureData.('Total Damages (2050) (old EFs) ($2011)'), 'omitnan') / 1e9;
-    endTotal = s5MedianTotal(end);
+    startTotal = sum(nzFigureData.('Total Damages (2050) (old EFs) ($2011)'), 'omitnan') / 1e9;
+    endTotal = nzMedianTotal(end);
     if abs(sum(pollutantDeltas) - (endTotal - startTotal)) > 1e-6
         error('Pollutant deltas do not reconcile to the NZ / Legacy and NZ / Median totals.');
     end
@@ -110,7 +110,7 @@ function make_p6_damage_comparison()
     colAmber = [217, 119, 6] / 255;
     colDark = [31, 41, 55] / 255;
 
-    % Panel A: median trajectories and S5/S6 CMP-400 comparisons
+    % Panel A: median trajectories and NZ/NZLowCCS CMP-400 comparisons
     ax1 = axes(fig, 'Position', [0.08, 0.16, 0.39, 0.65]);
     ax1.Color = 'w';
     ax1.XColor = colDark;
@@ -125,9 +125,9 @@ function make_p6_damage_comparison()
     hNzMedian = plot(ax1, years, medianTotals(2, :), '-o', 'Color', colCrimson, ...
         'LineWidth', 1.7, 'MarkerSize', 4.5, 'MarkerFaceColor', colCrimson, ...
         'MarkerEdgeColor', colCrimson);
-    hNzCmp = plot(ax1, years, s5CmpTotal, ':', 'Color', colCrimson, ...
+    hNzCmp = plot(ax1, years, nzCmpTotal, ':', 'Color', colCrimson, ...
         'LineWidth', 1.6);
-    hLowCcsCmp = plot(ax1, years, s6CmpTotal, ':', 'Color', colTeal, ...
+    hLowCcsCmp = plot(ax1, years, nzlowccsCmpTotal, ':', 'Color', colTeal, ...
         'LineWidth', 1.6);
     set(ax1, 'XTick', years, 'FontSize', 8.5, 'Box', 'off', 'TickDir', 'out');
     xlim(ax1, [2021, 2065]);
@@ -152,21 +152,21 @@ function make_p6_damage_comparison()
         'Location', 'northeast', 'Box', 'off', 'FontSize', 7.2);
 
     labelX = 2050.8;
-    if round(medianTotals(3, end), 2) == round(s6CmpTotal(end), 2)
-        sharedLowCcsValue = mean([medianTotals(3, end), s6CmpTotal(end)]);
+    if round(medianTotals(3, end), 2) == round(nzlowccsCmpTotal(end), 2)
+        sharedLowCcsValue = mean([medianTotals(3, end), nzlowccsCmpTotal(end)]);
         endLabels = [
             medianTotals(1, end), medianTotals(1, end)
             medianTotals(2, end), medianTotals(2, end)
-            s5CmpTotal(end), s5CmpTotal(end) + 0.55
+            nzCmpTotal(end), nzCmpTotal(end) + 0.55
             sharedLowCcsValue, sharedLowCcsValue - 0.55
         ];
     else
         endLabels = [
             medianTotals(1, end), medianTotals(1, end)
             medianTotals(2, end), medianTotals(2, end)
-            s5CmpTotal(end), s5CmpTotal(end) + 0.55
+            nzCmpTotal(end), nzCmpTotal(end) + 0.55
             medianTotals(3, end), medianTotals(3, end) - 0.3
-            s6CmpTotal(end), s6CmpTotal(end) + 0.3
+            nzlowccsCmpTotal(end), nzlowccsCmpTotal(end) + 0.3
         ];
     end
     for i = 1:size(endLabels, 1)

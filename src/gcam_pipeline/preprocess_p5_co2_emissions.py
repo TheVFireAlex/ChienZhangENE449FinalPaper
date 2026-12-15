@@ -27,7 +27,11 @@ def main(output_dir):
 
     conn = gcam_utilities.get_db_connection()
 
-    scenario_columns = {"S4": "Reference", "S5": "NZ", "S6": "NZ_LowCCS"}
+    scenario_columns = {
+        "Reference": "Reference",
+        "NZ": "NZ",
+        "NZLowCCS": "NZLowCCS",
+    }
     emissions = pd.DataFrame({"Year": YEARS})
     for scenario_code, column in scenario_columns.items():
         df = gcam_utilities.get_query_df(

@@ -18,8 +18,8 @@ ISRM_CRS_FILE = INPUT_DIR / "IMAP_CRS.prj"
 with ISRM_CRS_FILE.open() as f:
     ISRM_CRS = f.read()
 
-def get_scenario_id(scenario_code):
-    env_var = f"GCAM_SCENARIO_{scenario_code}"
+def get_scenario_id(scenario_name):
+    env_var = f"GCAM_{scenario_name.upper()}_NAME"
     scenario_id = os.environ.get(env_var)
     if not scenario_id:
         raise RuntimeError(

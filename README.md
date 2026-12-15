@@ -12,7 +12,7 @@ ChienZhangENE449FinalPaper/
 ├── requirements-gcam-pipeline.txt
 ├── data/
 │   ├── inputs/              # Emission factor tables, ISRM marginal values, plant locations, Census shapefiles
-│   └── gcam_outputs/        # Pre-computed GCAM-USA scenario outputs (S4, S5, S6) and CO2 trajectories
+│   └── gcam_outputs/        # Pre-computed Reference, NZ, and NZLowCCS outputs and CO2 trajectories
 ├── src/
 │   ├── sensitivity/         # Python scripts computing paper sensitivity tables (2050, 48 states)
 │   ├── figures/             # MATLAB scripts generating Figures P1–P6 (+ pipeline.gv)
@@ -68,19 +68,19 @@ Optionally, regenerate the data derived from GCAM-USA runs with the GCAM databas
 python -m pip install -r requirements-gcam-pipeline.txt
 ```
 
-Run the following from the project root. Run all three scenarios into the same GCAM database. `GCAM_DB_DIR` points to its `output` directory, which must contain both the database and `queries/`; `GCAM_DB_NAME` is the database name and has no default. Inputs and outputs use `data/inputs/` and `data/gcam_outputs/`.
+Run the following from the project root. Run Reference, NZ, and NZLowCCS into the same GCAM database. `GCAM_DB_DIR` points to its `output` directory, which must contain both the database and `queries/`; `GCAM_DB_NAME` is the database name and has no default. Inputs and outputs use `data/inputs/` and `data/gcam_outputs/`.
 
 Set these five variables to the database location/name and the exact scenario identifiers shown in that database:
 
 ```bash
 export GCAM_DB_DIR="/path/to/gcam/output"
 export GCAM_DB_NAME="your database name"
-export GCAM_SCENARIO_S4="exact scenario identifier for S4"
-export GCAM_SCENARIO_S5="exact scenario identifier for S5"
-export GCAM_SCENARIO_S6="exact scenario identifier for S6"
+export GCAM_REFERENCE_NAME="exact Reference scenario identifier"
+export GCAM_NZ_NAME="exact NZ scenario identifier"
+export GCAM_NZLOWCCS_NAME="exact NZLowCCS scenario identifier"
 ./src/gcam_pipeline/run_pipeline.sh
 ```
-For instance, `GCAM_DB_NAME` might be `database_basexdb_your_chosen_name` and `GCAM_SCENARIO_S4` might be `GCAM-usa_ref +timestamp`.
+For instance, `GCAM_DB_NAME` might be `database_basexdb_your_chosen_name` and `GCAM_REFERENCE_NAME` is the fully qualified scenario name, something like `GCAM-usa_ref +timestamp`.
 
 The pipeline runs generation queries, aggregates generation and damages, prepares plant-level files, and writes the P5 CO2 trajectory. It requires the GCAM database and query files locally; it does not install GCAM itself.
 
@@ -88,12 +88,12 @@ The pipeline runs generation queries, aggregates generation and damages, prepare
 
 | Output | Script | Key Inputs |
 |---|---|---|
-| `results/tables/national_sensitivity_2050.csv`, `state_sensitivity_factors_2050.csv`, `plant_nh3_beccs_mcneil_median_2050.csv`, `top5_states_generation_stacks_2050.csv`, `koornneef_high_minus_low_2050.csv` | `src/sensitivity/compute_paper_sensitivity.py` | `data/inputs/marginal_values.csv`, `data/gcam_outputs/emissions_and_damages_by_plant_S5_*.csv`, `aggregated_damages_by_state_and_tech_*.csv`, `aggregated_elec_gen_by_state_S5.csv` |
-| `results/tables/range_weighted_sensitivity_national_2050.csv`, `range_weighted_sensitivity_by_state_2050.csv` | `src/sensitivity/compute_range_weighted_sensitivity.py` | `data/inputs/marginal_values.csv`, `data/gcam_outputs/emissions_and_damages_by_plant_S5_low_gas_stack.csv` |
+| `results/tables/national_sensitivity_2050.csv`, `state_sensitivity_factors_2050.csv`, `plant_nh3_beccs_mcneil_median_2050.csv`, `top5_states_generation_stacks_2050.csv`, `koornneef_high_minus_low_2050.csv` | `src/sensitivity/compute_paper_sensitivity.py` | `data/inputs/marginal_values.csv`, `data/gcam_outputs/emissions_and_damages_by_plant_NZ_*.csv`, `aggregated_damages_by_state_and_tech_*.csv`, `aggregated_elec_gen_by_state_NZ.csv` |
+| `results/tables/range_weighted_sensitivity_national_2050.csv`, `range_weighted_sensitivity_by_state_2050.csv` | `src/sensitivity/compute_range_weighted_sensitivity.py` | `data/inputs/marginal_values.csv`, `data/gcam_outputs/emissions_and_damages_by_plant_NZ_low_gas_stack.csv` |
 | `results/figures/P1_sensitivity_koornneef_cesar1_core.png` | `src/figures/make_p1_sensitivity_koornneef_cesar1.m` | `national_sensitivity_2050.csv`, `range_weighted_sensitivity_national_2050.csv` |
 | `results/figures/P2_nh3_beccs_hotspot_map_core.png` | `src/figures/make_p2_nh3_beccs_hotspot_map.m` | `plant_nh3_beccs_mcneil_median_2050.csv`, `state_sensitivity_factors_2050.csv`, Census state/county `.zip` shapefiles |
 | `results/figures/P3_top5_states_generation_stacks_core.png` | `src/figures/make_p3_top5_states_generation_stacks.m` | `top5_states_generation_stacks_2050.csv`, `state_sensitivity_factors_2050.csv` |
 | `results/figures/P4_range_weighted_sensitivity_core.png` | `src/figures/make_p4_range_weighted_sensitivity.m` | `range_weighted_sensitivity_national_2050.csv` |
-| `results/figures/P5_old_efs_trajectory_core.png` (+ `results/tables/P5_old_efs_trajectory_2021_2050.csv`) | `src/figures/make_p5_old_efs_trajectory.m` | `data/gcam_outputs/aggregated_damages_by_state_and_tech_S*_low_gas_stack.csv`, `P5_co2_emissions_trajectory_2021_2050.csv` |
-| `results/figures/P6_damage_comparison_core.png` (+ `results/tables/P6_damage_trajectories_2021_2050.csv`, `P6_2050_pollutant_waterfall.csv`) | `src/figures/make_p6_damage_comparison.m` | `data/gcam_outputs/figure_data/state_tech_damages_S*_low_gas_stack.csv`, `aggregated_damages_by_state_and_tech_S*_low_gas_stack.csv` |
+| `results/figures/P5_old_efs_trajectory_core.png` (+ `results/tables/P5_old_efs_trajectory_2021_2050.csv`) | `src/figures/make_p5_old_efs_trajectory.m` | `data/gcam_outputs/aggregated_damages_by_state_and_tech_{Reference,NZ,NZLowCCS}_low_gas_stack.csv`, `P5_co2_emissions_trajectory_2021_2050.csv` |
+| `results/figures/P6_damage_comparison_core.png` (+ `results/tables/P6_damage_trajectories_2021_2050.csv`, `P6_2050_pollutant_waterfall.csv`) | `src/figures/make_p6_damage_comparison.m` | `data/gcam_outputs/figure_data/state_tech_damages_{Reference,NZ,NZLowCCS}_low_gas_stack.csv`, `aggregated_damages_by_state_and_tech_{NZ,NZLowCCS}_low_gas_stack.csv` |
 | Pipeline architecture diagram source | `src/figures/pipeline.gv` | Graphviz `.gv` source |

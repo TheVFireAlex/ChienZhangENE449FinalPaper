@@ -12,10 +12,10 @@ function make_p1_sensitivity_koornneef_cesar1()
 
     getVal = @(cid, col) Tnat.(col)(Tnat.case_id == cid);
 
-    s4Ref     = getVal("s4_ref", "total_damages_B");
-    s5Old     = getVal("s5_old_efs", "total_damages_B");
-    s6Cmp     = getVal("s6_cmp400", "total_damages_B");
-    s5Cmp     = getVal("cmp400_nh3_zero", "total_damages_B");
+    referenceTotal = getVal("reference", "total_damages_B");
+    nzOld          = getVal("nz_old_efs", "total_damages_B");
+    nzlowccsCmp    = getVal("nzlowccs_cmp400", "total_damages_B");
+    nzCmp          = getVal("cmp400_nh3_zero", "total_damages_B");
 
     cesMean0  = getVal("cesar1_mean_bio0", "total_damages_B");
     cesMeanB  = getVal("cesar1_mean_bio", "total_damages_B");
@@ -48,7 +48,7 @@ function make_p1_sensitivity_koornneef_cesar1()
             'NZ Lit. High', 'NZ-LowCCS'};
     x = 1:numel(cats);
 
-    baseVals = [s5Old, s5Cmp, cesMean0, kLowAll4, mMed0, kHighAll4, s6Cmp];
+    baseVals = [nzOld, nzCmp, cesMean0, kLowAll4, mMed0, kHighAll4, nzlowccsCmp];
     bioAdd   = [0, 0, cesMeanB - cesMean0, 0, mMedB - mMed0, 0, 0];
 
     b1 = bar(ax1, x, baseVals, 0.60, 'FaceColor', 'flat', 'EdgeColor', 'none');
@@ -68,8 +68,8 @@ function make_p1_sensitivity_koornneef_cesar1()
     text(ax1, 3, cesHighB + 0.40, sprintf('Max:\n$%.2fB', cesHighB), ...
         'HorizontalAlignment', 'center', 'VerticalAlignment', 'bottom', 'FontSize', 9.0, 'Color', colNavy, 'FontWeight', 'bold');
 
-    yline(ax1, s4Ref, '--', 'Color', colDark, 'LineWidth', 1.5);
-    text(ax1, 1.95, s4Ref + 0.42, sprintf('Reference: $%.2fB/yr', s4Ref), ...
+    yline(ax1, referenceTotal, '--', 'Color', colDark, 'LineWidth', 1.5);
+    text(ax1, 1.95, referenceTotal + 0.42, sprintf('Reference: $%.2fB/yr', referenceTotal), ...
         'HorizontalAlignment', 'center', 'VerticalAlignment', 'bottom', ...
         'FontSize', 9.5, 'FontWeight', 'bold', 'Color', colDark, ...
         'BackgroundColor', [1 1 1 0.88], 'Margin', 1.5);
@@ -81,7 +81,7 @@ function make_p1_sensitivity_koornneef_cesar1()
                 'HorizontalAlignment', 'center', 'VerticalAlignment', 'middle', 'FontSize', 8.0, 'FontWeight', 'bold', 'Color', 'w');
         elseif i == 4
             % Lit. Low sits right under ref line, nudge label above it
-            text(ax1, x(i), max(totVals(i), s4Ref) + 0.42, sprintf('$%.2fB', totVals(i)), ...
+            text(ax1, x(i), max(totVals(i), referenceTotal) + 0.42, sprintf('$%.2fB', totVals(i)), ...
                 'HorizontalAlignment', 'center', 'VerticalAlignment', 'bottom', 'FontSize', 9.5, 'FontWeight', 'bold', 'Color', colDark);
         elseif bioAdd(i) > 0.05
             text(ax1, x(i), totVals(i) + 0.40, sprintf('$%.2fB', totVals(i)), ...

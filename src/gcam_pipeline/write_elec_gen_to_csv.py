@@ -50,12 +50,12 @@ def classify_tech_types(df):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("scenario_code", choices=("S4", "S5", "S6"))
+    parser.add_argument("scenario_name", choices=("Reference", "NZ", "NZLowCCS"))
     parser.add_argument("--output-dir", type=Path, default=Path("output"))
     args = parser.parse_args()
 
-    df = get_elec_gen_by_state(gcam_utilities.get_scenario_id(args.scenario_code))
+    df = get_elec_gen_by_state(gcam_utilities.get_scenario_id(args.scenario_name))
     classify_tech_types(df)
     args.output_dir.mkdir(parents=True, exist_ok=True)
-    df.to_csv(args.output_dir / f"elec_gen_by_state_{args.scenario_code}.csv", index=False)
+    df.to_csv(args.output_dir / f"elec_gen_by_state_{args.scenario_name}.csv", index=False)
     

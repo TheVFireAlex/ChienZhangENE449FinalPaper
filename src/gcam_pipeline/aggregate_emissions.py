@@ -5,11 +5,11 @@ from pathlib import Path
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("scenario_code", choices=("S4", "S5", "S6"))
+    parser.add_argument("scenario_name", choices=("Reference", "NZ", "NZLowCCS"))
     parser.add_argument("--output-dir", type=Path, default=Path("output"))
     args = parser.parse_args()
 
-    scenario_name = args.scenario_code
+    scenario_name = args.scenario_name
     elec_gen_df = pd.read_csv(args.output_dir / f"elec_gen_by_state_{scenario_name}.csv")
 
     states = gcam_utilities.STATES_GROUP

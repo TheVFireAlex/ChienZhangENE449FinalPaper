@@ -60,13 +60,13 @@ def load_agg_totals(scenario: str, stack: str = "low") -> tuple[float, float]:
 
 
 def main() -> None:
-    print("Loading marginal_values.csv and S5 plant data...")
+    print("Loading marginal_values.csv and NZ plant data...")
     mv = pd.read_csv(MARGINAL_CSV).set_index("cell_ID")
-    p_s5_low = pd.read_csv(DATA_DIR / "emissions_and_damages_by_plant_S5_low_gas_stack.csv")
-    p_s5_high = pd.read_csv(DATA_DIR / "emissions_and_damages_by_plant_S5_high_gas_stack.csv")
+    nz_plant_low = pd.read_csv(DATA_DIR / "emissions_and_damages_by_plant_NZ_low_gas_stack.csv")
+    nz_plant_high = pd.read_csv(DATA_DIR / "emissions_and_damages_by_plant_NZ_high_gas_stack.csv")
 
     # 48 contiguous states + 5 CCS techs only
-    for df in (p_s5_low, p_s5_high):
+    for df in (nz_plant_low, nz_plant_high):
         df["State_clean"] = df["Plant state abbreviation"].astype(str).str.strip()
         df["Fuel_clean"] = df["Fuel Category"].astype(str).str.strip()
         df["Tech_clean"] = df["Tech Type"].astype(str).str.strip()
@@ -85,20 +85,20 @@ def main() -> None:
         return df[tech_mask & state_mask & coord_mask].copy()
 
     # sanity check plant totals vs state agg
-    p48_all = p_s5_low[~p_s5_low["State_clean"].isin(NON_CONTIGUOUS_48) & (p_s5_low["Plant Latitude"] >= 24) & (p_s5_low["Plant Latitude"] <= 50) & (p_s5_low["Plant Longitude"] >= -126) & (p_s5_low["Plant Longitude"] <= -66)].copy()
+    p48_all = nz_plant_low[~nz_plant_low["State_clean"].isin(NON_CONTIGUOUS_48) & (nz_plant_low["Plant Latitude"] >= 24) & (nz_plant_low["Plant Latitude"] <= 50) & (nz_plant_low["Plant Longitude"] >= -126) & (nz_plant_low["Plant Longitude"] <= -66)].copy()
     ccs_old_all_b = p48_all["Total Damages (CCS, old EFs) 2050 ($2011)"].fillna(0).sum() / 1e9
     ccs_new_all_b = p48_all["Total Damages (CCS, new EFs) 2050 ($2011)"].fillna(0).sum() / 1e9
     nonccs_all_b = p48_all["Total Damages (non CCS) 2050 ($2011)"].fillna(0).sum() / 1e9
 
-    s4_old_b, s4_new_b = load_agg_totals("S4", "low")
-    s5_old_b, s5_new_b = load_agg_totals("S5", "low")
-    s5_high_old_b, s5_high_new_b = load_agg_totals("S5", "high")
-    s6_old_b, s6_new_b = load_agg_totals("S6", "low")
+    reference_old_b, reference_new_b = load_agg_totals("Reference", "low")
+    nz_old_b, nz_new_b = load_agg_totals("NZ", "low")
+    nz_high_old_b, nz_high_new_b = load_agg_totals("NZ", "high")
+    nzlowccs_old_b, nzlowccs_new_b = load_agg_totals("NZLowCCS", "low")
 
-    cmp400_gain_b = s5_old_b - s5_new_b  # $15.06B
+    cmp400_gain_b = nz_old_b - nz_new_b  # $15.06B
 
-    p5 = filter_ccs48(p_s5_low)
-    p5_high = filter_ccs48(p_s5_high)
+    p5 = filter_ccs48(nz_plant_low)
+    p5_high = filter_ccs48(nz_plant_high)
     assert p5["ISRM cell ID"].isin(mv.index).all(), "Missing ISRM cell IDs!"
 
     gen2050 = p5["Generation (CCS) 2050 (EJ)"].fillna(0.0).to_numpy()
@@ -118,37 +118,37 @@ def main() -> None:
     # national sensitivity table
     nat_rows = [
         {
-            "case_id": "s4_ref",
-            "label": "S4 Reference (2050)",
+            "case_id": "reference",
+            "label": "Reference (2050)",
             "bio_mode": "n/a",
             "stack_mode": "low_gas_stack",
             "nh3_added_B": 0.0,
             "nh3_deaths_yr": 0.0,
-            "total_damages_B": s4_new_b,
+            "total_damages_B": reference_new_b,
             "offset_pct_of_cmp400_gain": np.nan,
-            "ratio_to_s4_ref": 1.0,
+            "ratio_to_reference": 1.0,
         },
         {
-            "case_id": "s5_old_efs",
-            "label": "S5 Net Zero (Old GCAM v8.2 EFs)",
+            "case_id": "nz_old_efs",
+            "label": "NZ (Old GCAM v8.2 EFs)",
             "bio_mode": "n/a",
             "stack_mode": "low_gas_stack",
             "nh3_added_B": 0.0,
             "nh3_deaths_yr": 0.0,
-            "total_damages_B": s5_old_b,
+            "total_damages_B": nz_old_b,
             "offset_pct_of_cmp400_gain": np.nan,
-            "ratio_to_s4_ref": s5_old_b / s4_new_b,
+            "ratio_to_reference": nz_old_b / reference_new_b,
         },
         {
-            "case_id": "s6_cmp400",
-            "label": "S6 High CDR Cost (CMP-400, NH3=0)",
+            "case_id": "nzlowccs_cmp400",
+            "label": "NZLowCCS High CDR Cost (CMP-400, NH3=0)",
             "bio_mode": "n/a",
             "stack_mode": "low_gas_stack",
             "nh3_added_B": 0.0,
             "nh3_deaths_yr": 0.0,
-            "total_damages_B": s6_new_b,
+            "total_damages_B": nzlowccs_new_b,
             "offset_pct_of_cmp400_gain": np.nan,
-            "ratio_to_s4_ref": s6_new_b / s4_new_b,
+            "ratio_to_reference": nzlowccs_new_b / reference_new_b,
         },
     ]
 
@@ -157,7 +157,7 @@ def main() -> None:
         e_tg = gen2050 * (ef_vec * MG_KWH_TO_TG_PER_EJ)
         dmg_b = float(np.sum(e_tg * TG_TO_TONNES * md_nh3_low) / 1e9)
         deaths = float(np.sum(e_tg * TG_TO_TONNES * mm_nh3_low))
-        tot_b = s5_new_b + dmg_b
+        tot_b = nz_new_b + dmg_b
         offset_pct = 100.0 * dmg_b / cmp400_gain_b if cmp400_gain_b > 0 else np.nan
         nat_rows.append(
             {
@@ -169,7 +169,7 @@ def main() -> None:
                 "nh3_deaths_yr": deaths,
                 "total_damages_B": tot_b,
                 "offset_pct_of_cmp400_gain": offset_pct,
-                "ratio_to_s4_ref": tot_b / s4_new_b,
+                "ratio_to_reference": tot_b / reference_new_b,
             }
         )
 
@@ -189,9 +189,9 @@ def main() -> None:
             "stack_mode": "high_gas_stack",
             "nh3_added_B": dmg_med_highstack_b,
             "nh3_deaths_yr": deaths_med_highstack,
-            "total_damages_B": s5_high_new_b + dmg_med_highstack_b,
-            "offset_pct_of_cmp400_gain": 100.0 * dmg_med_highstack_b / (s5_high_old_b - s5_high_new_b),
-            "ratio_to_s4_ref": (s5_high_new_b + dmg_med_highstack_b) / s4_new_b,
+            "total_damages_B": nz_high_new_b + dmg_med_highstack_b,
+            "offset_pct_of_cmp400_gain": 100.0 * dmg_med_highstack_b / (nz_high_old_b - nz_high_new_b),
+            "ratio_to_reference": (nz_high_new_b + dmg_med_highstack_b) / reference_new_b,
         }
     )
 
@@ -230,8 +230,8 @@ def main() -> None:
                 "nh3_added_B": nh3_4pol_b,
                 "nh3_deaths_yr": nh3_4pol_deaths,
                 "total_damages_B": tot_4pol_b,
-                "offset_pct_of_cmp400_gain": 100.0 * (tot_4pol_b - s5_new_b) / cmp400_gain_b if cmp400_gain_b > 0 else np.nan,
-                "ratio_to_s4_ref": tot_4pol_b / s4_new_b,
+                "offset_pct_of_cmp400_gain": 100.0 * (tot_4pol_b - nz_new_b) / cmp400_gain_b if cmp400_gain_b > 0 else np.nan,
+                "ratio_to_reference": tot_4pol_b / reference_new_b,
             }
         )
 
@@ -300,7 +300,7 @@ def main() -> None:
     p5["k_allpol_spread_2011"] = k_spread_plant_2011
     p5["k_nh3_spread_2011"] = k_nh3_spread_plant_2011
 
-    # state potency factors at 2050 S5 gen
+    # state potency factors at 2050 NZ gen
     st_rows = []
     for st, grp in p5.groupby("State_clean"):
         nh3_tonnes = grp["d_nh3_med_tg"].sum() * TG_TO_TONNES
@@ -364,7 +364,7 @@ def main() -> None:
 
     # top 5 state gen stacks
     top5_states = df_states.head(5)["state"].tolist()
-    df_gen = pd.read_csv(DATA_DIR / "aggregated_elec_gen_by_state_S5.csv")
+    df_gen = pd.read_csv(DATA_DIR / "aggregated_elec_gen_by_state_NZ.csv")
     df_gen["State"] = df_gen["State"].astype(str).str.strip()
     df_gen_top5 = df_gen[(df_gen["State"].isin(top5_states)) & (df_gen["Year"] == 2050)].copy()
     df_gen_top5["Generation (TWh)"] = df_gen_top5["Generation (EJ)"] * EJ_TO_TWH
@@ -384,23 +384,23 @@ def main() -> None:
         "",
         "## 1. Baseline & National NH3 Sensitivity (2050)",
         "",
-        f"- **S4 Reference (2050)**: `${s4_new_b:.2f}B/yr`",
-        f"- **S5 Old GCAM v8.2 EFs (2050)**: `${s5_old_b:.2f}B/yr`",
-        f"- **S5 CMP-400 (NH3 = 0, 2050)**: `${s5_new_b:.2f}B/yr` (reduction of `-${cmp400_gain_b:.2f}B/yr`, `-{100*cmp400_gain_b/s5_old_b:.1f}%`)",
-        f"- **S6 High CDR Cost (CMP-400, 2050)**: `${s6_new_b:.2f}B/yr`",
+        f"- **Reference (2050)**: `${reference_new_b:.2f}B/yr`",
+        f"- **NZ Old GCAM v8.2 EFs (2050)**: `${nz_old_b:.2f}B/yr`",
+        f"- **NZ CMP-400 (NH3 = 0, 2050)**: `${nz_new_b:.2f}B/yr` (reduction of `-${cmp400_gain_b:.2f}B/yr`, `-{100*cmp400_gain_b/nz_old_b:.1f}%`)",
+        f"- **NZLowCCS High CDR Cost (CMP-400, 2050)**: `${nzlowccs_new_b:.2f}B/yr`",
         "",
-        "| Case | NH3 Added ($B/yr) | NH3 Deaths/yr | Total 2050 S5 Damages ($B/yr) | % of CMP-400 Gain Offset | Ratio to S4 Ref |",
+        "| Case | NH3 Added ($B/yr) | NH3 Deaths/yr | Total 2050 NZ Damages ($B/yr) | % of CMP-400 Gain Offset | Ratio to Reference |",
         "|---|---:|---:|---:|---:|---:|",
     ]
     for _, r in df_nat.iloc[3:].iterrows():
         off_str = f"{r['offset_pct_of_cmp400_gain']:.1f}%" if pd.notna(r["offset_pct_of_cmp400_gain"]) else "—"
         lines.append(
-            f"| {r['label']} | +${r['nh3_added_B']:.3f}B | {r['nh3_deaths_yr']:.1f} | ${r['total_damages_B']:.3f}B | {off_str} | {r['ratio_to_s4_ref']:.2f}× |"
+            f"| {r['label']} | +${r['nh3_added_B']:.3f}B | {r['nh3_deaths_yr']:.1f} | ${r['total_damages_B']:.3f}B | {off_str} | {r['ratio_to_reference']:.2f}× |"
         )
 
     lines += [
         "",
-        "## 2. Koornneef High Minus Low Damage Spread by Technology & Pollutant (2050 S5)",
+        "## 2. Koornneef High Minus Low Damage Spread by Technology & Pollutant (2050 NZ)",
         "",
         "| Technology | Gen (TWh) | SO2 ($B/yr) | NOx ($B/yr) | PM2.5 ($B/yr) | NH3 ($B/yr) | Total Spread ($B/yr) |",
         "|---|---:|---:|---:|---:|---:|---:|",
@@ -444,7 +444,7 @@ def main() -> None:
 
     lines += [
         "",
-        "## 5. Generation Stacks of Top 5 Most Exposed States (2050 S5, TWh/yr)",
+        "## 5. Generation Stacks of Top 5 Most Exposed States (2050 NZ, TWh/yr)",
         "",
     ]
     piv_gen = df_gen_top5.pivot_table(

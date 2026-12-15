@@ -40,17 +40,17 @@ def make_state_elec_profile(conn, state):
             scenarios=gcam_utilities.get_scenario_id(scenario_code),
             regions=[state],
         )
-        for scenario_code in ("S5", "S6")
+        for scenario_code in ("NZ", "NZLowCCS")
     }
     electricity_generation_df_S4 = gcam_utilities.get_query_df(
         conn,
         query,
-        scenarios=gcam_utilities.get_scenario_id("S4"),
+        scenarios=gcam_utilities.get_scenario_id("Reference"),
         regions=[state],
     )
     fossil_fuels = set(fuel_order[:4])
 
-    for scenario_code, scenario_label in (("S5", "NZ2050"), ("S6", "NZ2050 low CDR")):
+    for scenario_code, scenario_label in (("NZ", "NZ2050"), ("NZLowCCS", "NZ2050 low CDR")):
         generation = electricity_generation_by_scenario[scenario_code].copy()
         generation["CCS"] = generation["technology"].str.contains(
             "ccs", case=False
@@ -193,14 +193,14 @@ def make_state_elec_profile(conn, state):
             loc="upper left",
         )
         fig.tight_layout()
-        output_suffix = "" if scenario_code == "S5" else f"_{scenario_code}"
+        output_suffix = "" if scenario_code == "NZ" else "_S6"
         fig.savefig(f"output/elec_profile_{state}{output_suffix}.png")
         plt.close(fig)
 
 def make_state_dac_profile(conn, state):
     scenarios = (
-        ("S4", "Reference", "#555555"),
-        ("S5", "NZ2050", "#E15759"),
+        ("Reference", "Reference", "#555555"),
+        ("NZ", "NZ2050", "#E15759"),
     )
     fig, ax = plt.subplots(figsize=(10, 6))
 
@@ -229,7 +229,7 @@ def make_state_dac_profile(conn, state):
         )
         emissions_including_dac = emissions_by_year
 
-        if scenario_code == "S5" and not dac_by_year.empty:
+        if scenario_code == "NZ" and not dac_by_year.empty:
             emissions_excluding_dac = emissions_including_dac.add(
                 dac_by_year, fill_value=0
             )
@@ -242,7 +242,7 @@ def make_state_dac_profile(conn, state):
             )
 
         
-        if scenario_code == "S5" and not dac_by_year.empty:
+        if scenario_code == "NZ" and not dac_by_year.empty:
             linestyle = "-."
         else:
             linestyle = "-"
@@ -274,7 +274,7 @@ def study_damages(conn, state):
     analysis_dir = Path(__file__).resolve().parent
     damages_by_ef_version = {version: {} for version in ccs_ef_versions}
 
-    for scenario in ("S4", "S5", "S6"):
+    for scenario in ("Reference", "NZ", "NZLowCCS"):
         columns = ["Plant state abbreviation"]
         for year in years:
             for pollutant in pollutants:
@@ -323,7 +323,7 @@ def study_damages(conn, state):
     differences_by_version = {}
     for version, damages_by_scenario in damages_by_ef_version.items():
         damages_difference = (
-            damages_by_scenario["S5"].subtract(damages_by_scenario["S4"]) / 1e9
+            damages_by_scenario["NZ"].subtract(damages_by_scenario["Reference"]) / 1e9
         )
         differences_by_version[version] = damages_difference
 
@@ -347,7 +347,7 @@ def study_damages(conn, state):
             version_label = ef_version_labels[version]
             if nh3_option == "without":
                 version_label = version_label.replace(" + amine_med NH3", "")
-            scenario_damages = damages_by_ef_version[version]["S5"] / 1e9
+            scenario_damages = damages_by_ef_version[version]["NZ"] / 1e9
             fig, ax = plt.subplots(figsize=(10, 6))
             ax.stackplot(
                 years,
@@ -378,11 +378,11 @@ def study_damages(conn, state):
     reductions_by_scenario = {
         version: {
             scenario: (
-                damages_by_ef_version[version]["S4"]
+                damages_by_ef_version[version]["Reference"]
                 .subtract(damages_by_ef_version[version][scenario])
                 / 1e6
             )
-            for scenario in ("S5", "S6")
+            for scenario in ("NZ", "NZLowCCS")
         }
         for version in ccs_ef_versions
     }
@@ -395,7 +395,7 @@ def study_damages(conn, state):
             fig, ax = plt.subplots(figsize=(12, 6))
             x = range(len(bar_years))
             bar_width = 0.36
-            for scenario, offset in (("S5", -bar_width / 2), ("S6", bar_width / 2)):
+            for scenario, offset in (("NZ", -bar_width / 2), ("NZLowCCS", bar_width / 2)):
                 positive_bottom = [0.0] * len(bar_years)
                 negative_bottom = [0.0] * len(bar_years)
                 for pollutant in plotted_pollutants:
@@ -410,9 +410,9 @@ def study_damages(conn, state):
                         bar_width,
                         bottom=positive_bottom,
                         color=pollutant_colors[pollutant],
-                        edgecolor="#555555" if scenario == "S6" else "none",
+                        edgecolor="#555555" if scenario == "NZLowCCS" else "none",
                         linewidth=0.3,
-                        hatch="///" if scenario == "S6" else None,
+                        hatch="///" if scenario == "NZLowCCS" else None,
                     )
                     ax.bar(
                         [position + offset for position in x],
@@ -420,9 +420,9 @@ def study_damages(conn, state):
                         bar_width,
                         bottom=negative_bottom,
                         color=pollutant_colors[pollutant],
-                        edgecolor="#555555" if scenario == "S6" else "none",
+                        edgecolor="#555555" if scenario == "NZLowCCS" else "none",
                         linewidth=0.3,
-                        hatch="///" if scenario == "S6" else None,
+                        hatch="///" if scenario == "NZLowCCS" else None,
                     )
                     positive_bottom = [
                         bottom + value

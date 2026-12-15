@@ -5,12 +5,12 @@ from pathlib import Path
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("scenario_code", choices=("S4", "S5", "S6"))
+    parser.add_argument("scenario_name", choices=("Reference", "NZ", "NZLowCCS"))
     parser.add_argument("gas_stack_height", choices=("low", "high"))
     parser.add_argument("--output-dir", type=Path, default=Path("output"))
     args = parser.parse_args()
 
-    scenario_name = args.scenario_code
+    scenario_name = args.scenario_name
     gas_stack_height = args.gas_stack_height
     damages_df = pd.read_csv(args.output_dir / f"emissions_and_damages_by_plant_{scenario_name}_{gas_stack_height}_gas_stack.csv")
 

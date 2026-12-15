@@ -1,7 +1,7 @@
-case_id,label,bio_mode,stack_mode,nh3_added_B,nh3_deaths_yr,total_damages_B,offset_pct_of_cmp400_gain,ratio_to_s4_ref
-s4_ref,S4 Reference (2050),n/a,low_gas_stack,0.0,0.0,5.048005972510311,,1.0
-s5_old_efs,S5 Net Zero (Old GCAM v8.2 EFs),n/a,low_gas_stack,0.0,0.0,17.608739523302702,,3.4882564757636554
-s6_cmp400,"S6 High CDR Cost (CMP-400, NH3=0)",n/a,low_gas_stack,0.0,0.0,2.26873622174047,,0.44943215877620196
+case_id,label,bio_mode,stack_mode,nh3_added_B,nh3_deaths_yr,total_damages_B,offset_pct_of_cmp400_gain,ratio_to_reference
+reference,Reference (2050),n/a,low_gas_stack,0.0,0.0,5.048005972510311,,1.0
+nz_old_efs,NZ (Old GCAM v8.2 EFs),n/a,low_gas_stack,0.0,0.0,17.608739523302702,,3.4882564757636554
+nzlowccs_cmp400,"NZLowCCS High CDR Cost (CMP-400, NH3=0)",n/a,low_gas_stack,0.0,0.0,2.26873622174047,,0.44943215877620196
 cmp400_nh3_zero,CMP-400 (NH3 = 0),none,low_gas_stack,0.0,0.0,2.551534384411805,0.0,0.505453915527552
 cesar1_mean_bio0,"CESAR1 Mean (0.10 mg/kWh, Bio=0)",bio0,low_gas_stack,0.00353603954688966,0.4282516443888593,2.5550704239586945,0.023484036474714073,0.5061543979687666
 cesar1_mean_bio,"CESAR1 Mean (0.10 mg/kWh, Bio=Coal proxy)",with_bio,low_gas_stack,0.005589287637850644,0.6769216210760312,2.5571236720496553,0.03712035259062923,0.5065611423549939

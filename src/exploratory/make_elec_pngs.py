@@ -9,8 +9,8 @@ if __name__ == "__main__":
     output_dir = Path(__file__).resolve().parents[2] / "results" / "figures"
     output_dir.mkdir(parents=True, exist_ok=True)
     # compute share of electricity generated in 2050 for each state, and also graph relative changes (increases above, decreases below) relative to S4
-    elec_df_S5 = gcam_utilities.get_query_df(conn, "elec gen by tech, state generation sectors v2", scenarios=gcam_utilities.get_scenario_id("S5"), regions=gcam_utilities.STATES_GROUP, print_df_info=True)
-    elec_df_S4 = gcam_utilities.get_query_df(conn, "elec gen by tech, state generation sectors v2", scenarios=gcam_utilities.get_scenario_id("S4"), regions=gcam_utilities.STATES_GROUP, print_df_info=True)
+    elec_df_S5 = gcam_utilities.get_query_df(conn, "elec gen by tech, state generation sectors v2", scenarios=gcam_utilities.get_scenario_id("NZ"), regions=gcam_utilities.STATES_GROUP, print_df_info=True)
+    elec_df_S4 = gcam_utilities.get_query_df(conn, "elec gen by tech, state generation sectors v2", scenarios=gcam_utilities.get_scenario_id("Reference"), regions=gcam_utilities.STATES_GROUP, print_df_info=True)
     # categorize each by state, subsector, and if there is CCS
     elec_df_S5['CCS'] = elec_df_S5['technology'].str.contains("ccs", case=False)
     elec_df_S4['CCS'] = elec_df_S4['technology'].str.contains("ccs", case=False)

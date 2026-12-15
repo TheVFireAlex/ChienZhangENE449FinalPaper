@@ -17,8 +17,8 @@ def _at_year(df, group_columns):
 
 if __name__ == "__main__":
     conn = gcam_utilities.get_db_connection()
-    scenario_s4 = gcam_utilities.get_scenario_id("S4")
-    scenario_s5 = gcam_utilities.get_scenario_id("S5")
+    scenario_s4 = gcam_utilities.get_scenario_id("Reference")
+    scenario_s5 = gcam_utilities.get_scenario_id("NZ")
 
     emissions_s4 = gcam_utilities.get_query_df(
         conn,

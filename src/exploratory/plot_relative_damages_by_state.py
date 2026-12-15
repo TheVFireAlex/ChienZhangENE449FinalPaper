@@ -82,7 +82,7 @@ def calculate_relative_changes(
     for state in STATES:
         baseline_total = sum(reference[state][ef_version].values())
         if baseline_total == 0:
-            raise ValueError(f"Total S4 reference damages are zero for {state}.")
+            raise ValueError(f"Total Reference damages are zero for {state}.")
 
         state_contributions = []
         for pollutant in pollutants:
@@ -95,13 +95,13 @@ def calculate_relative_changes(
                 {
                     "State": state,
                     "Pollutant": pollutant,
-                    "Change (% of S4 total)": percent,
+                    "Change (% of Reference total)": percent,
                 }
             )
         net_changes.append(
             {
                 "State": state,
-                "Net change (% of S4 total)": sum(state_contributions),
+                "Net change (% of Reference total)": sum(state_contributions),
             }
         )
 
@@ -136,7 +136,7 @@ def plot_relative_damages(
             value = contributions.loc[
                 (contributions["State"] == state)
                 & (contributions["Pollutant"] == pollutant),
-                "Change (% of S4 total)",
+                "Change (% of Reference total)",
             ].item()
             bottom = positive_bottom if value >= 0 else negative_bottom
             ax.bar(
@@ -154,11 +154,11 @@ def plot_relative_damages(
 
         s5_net_value = s5_net_changes.loc[
             s5_net_changes["State"] == state,
-            "Net change (% of S4 total)",
+            "Net change (% of Reference total)",
         ].item()
         s6_net_value = s6_net_changes.loc[
             s6_net_changes["State"] == state,
-            "Net change (% of S4 total)",
+            "Net change (% of Reference total)",
         ].item()
         ax.scatter(
             [bar_position],
@@ -285,9 +285,9 @@ def main() -> None:
     pollutants = (
         POLLUTANTS_WITH_NH3 if args.nh3 == "with" else POLLUTANTS_WITHOUT_NH3
     )
-    reference = load_state_damages(analysis_dir, "S4", pollutants)
-    s5 = load_state_damages(analysis_dir, "S5", pollutants)
-    s6 = load_state_damages(analysis_dir, "S6", pollutants)
+    reference = load_state_damages(analysis_dir, "Reference", pollutants)
+    s5 = load_state_damages(analysis_dir, "NZ", pollutants)
+    s6 = load_state_damages(analysis_dir, "NZLowCCS", pollutants)
     contributions, s5_net_changes = calculate_relative_changes(
         reference, s5, args.ef_version, pollutants
     )
@@ -311,12 +311,12 @@ def main() -> None:
         output_path,
     )
     print(f"Saved plot to {output_path}")
-    for scenario_code, net_changes in (("S5", s5_net_changes), ("S6", s6_net_changes)):
+    for scenario_code, net_changes in (("NZ", s5_net_changes), ("NZLowCCS", s6_net_changes)):
         for _, row in net_changes.iterrows():
             print(
                 f"{row['State']} {scenario_code} {args.ef_version} EFs: "
-                f"{row['Net change (% of S4 total)']:+.1f}% net change "
-                "versus total S4 damages"
+                f"{row['Net change (% of Reference total)']:+.1f}% net change "
+                "versus total Reference damages"
             )
 
 

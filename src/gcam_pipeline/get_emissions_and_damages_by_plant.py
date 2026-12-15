@@ -353,7 +353,7 @@ class ScenarioEFs:
 def parse_args() -> argparse.Namespace:
     """Parse CLI options while preserving one-argument scenario invocation."""
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("scenario_name")
+    parser.add_argument("scenario_name", choices=("Reference", "NZ", "NZLowCCS"))
     parser.add_argument(
         "--data-dir",
         type=Path,

@@ -93,7 +93,7 @@ function make_p2_nh3_beccs_hotspot_map()
     stPos = {
         'TX', 31.3, -99.4, sprintf('#3 TX\n$%.0fM/yr', Ts.nh3_mcneil_med_dmg_M(Ts.state=="TX"));
         'IL', 39.6, -89.4, sprintf('#4 IL\n$%.0fM/yr', Ts.nh3_mcneil_med_dmg_M(Ts.state=="IL"));
-        'FL', 28.0, -82.3, sprintf('#5 FL\n$%.0fM/yr', Ts.nh3_mcneil_med_dmg_M(Ts.state=="FL"));
+        'FL',             28.0, -86.0, sprintf('#5 FL\n$%.0fM/yr', Ts.nh3_mcneil_med_dmg_M(Ts.state=="FL"));
         'PA', 41.65, -78.9, sprintf('#1 PA\n$%.0fM/yr', Ts.nh3_mcneil_med_dmg_M(Ts.state=="PA"));
         'NJ', 39.6, -71.3, sprintf('#2 NJ\n$%.0fM/yr', Ts.nh3_mcneil_med_dmg_M(Ts.state=="NJ"));
     };
@@ -113,17 +113,17 @@ function make_p2_nh3_beccs_hotspot_map()
     rectangle(ax, 'Position', [inBbox(1), inBbox(3), inBbox(2)-inBbox(1), inBbox(4)-inBbox(3)], ...
         'EdgeColor', colDark, 'LineWidth', 1.2, 'LineStyle', '--');
 
-    % bubble size key in pacific ocean
-    rectangle(ax, 'Position', [-125.1, 31.2, 10.6, 4.3], 'FaceColor', [1 1 1 0.93], ...
+    % bubble size key in Atlantic
+    rectangle(ax, 'Position', [-79.5, 24.5, 12.4, 4.8], 'FaceColor', [1 1 1 0.93], ...
         'EdgeColor', [0.75 0.78 0.82], 'LineWidth', 0.8);
-    text(ax, -119.8, 34.85, 'NH_3 Damage ($M/yr)', 'FontSize', 8.8, 'FontWeight', 'bold', ...
+    text(ax, -73.3, 28.75, 'NH_3 Damage ($M/yr)', 'FontSize', 8.8, 'FontWeight', 'bold', ...
         'Color', colDark, 'HorizontalAlignment', 'center');
     refVals = [10, 100, 400];
-    refX    = [-123.7, -120.5, -116.8];
+    refX    = [-77.2, -73.3, -69.2];
     for rk = 1:3
-        scatter(ax, refX(rk), 33.15, scaleArea * refVals(rk), [0.55 0.62 0.70], 'filled', ...
+        scatter(ax, refX(rk), 26.65, scaleArea * refVals(rk), [0.55 0.62 0.70], 'filled', ...
             'MarkerFaceAlpha', 0.65, 'MarkerEdgeColor', colDark, 'LineWidth', 0.7, 'HandleVisibility', 'off');
-        text(ax, refX(rk), 31.75, sprintf('$%dM', refVals(rk)), 'FontSize', 8.5, 'FontWeight', 'bold', ...
+        text(ax, refX(rk), 25.05, sprintf('$%dM', refVals(rk)), 'FontSize', 8.5, 'FontWeight', 'bold', ...
             'Color', colDark, 'HorizontalAlignment', 'center');
     end
 

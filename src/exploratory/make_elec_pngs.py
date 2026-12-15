@@ -1,12 +1,16 @@
+from pathlib import Path
+
 import gcam_utilities
 import matplotlib.pyplot as plt
 import pandas as pd
 
 if __name__ == "__main__":
-    conn = gcam_utilities.get_db_connection("8.2")
+    conn = gcam_utilities.get_db_connection()
+    output_dir = Path(__file__).resolve().parents[2] / "results" / "figures"
+    output_dir.mkdir(parents=True, exist_ok=True)
     # compute share of electricity generated in 2050 for each state, and also graph relative changes (increases above, decreases below) relative to S4
-    elec_df_S5 = gcam_utilities.get_query_df(conn, "elec gen by tech, state generation sectors v2", scenarios="GCAM-usa_NZ2050-ROW_BAU 2026-24-11T22:05:52+19:00", regions=gcam_utilities.STATES_GROUP, print_df_info=True)
-    elec_df_S4 = gcam_utilities.get_query_df(conn, "elec gen by tech, state generation sectors v2", scenarios="GCAM-usa_ref 2026-24-11T20:38:11+19:00", regions=gcam_utilities.STATES_GROUP, print_df_info=True)
+    elec_df_S5 = gcam_utilities.get_query_df(conn, "elec gen by tech, state generation sectors v2", scenarios=gcam_utilities.get_scenario_id("S5"), regions=gcam_utilities.STATES_GROUP, print_df_info=True)
+    elec_df_S4 = gcam_utilities.get_query_df(conn, "elec gen by tech, state generation sectors v2", scenarios=gcam_utilities.get_scenario_id("S4"), regions=gcam_utilities.STATES_GROUP, print_df_info=True)
     # categorize each by state, subsector, and if there is CCS
     elec_df_S5['CCS'] = elec_df_S5['technology'].str.contains("ccs", case=False)
     elec_df_S4['CCS'] = elec_df_S4['technology'].str.contains("ccs", case=False)
@@ -23,7 +27,7 @@ if __name__ == "__main__":
     plt.xlabel("State")
     plt.legend(title="Subsector and CCS", bbox_to_anchor=(1.05, 1), loc='upper left')
     plt.tight_layout()
-    plt.savefig("/scratch/network/mc7656/GCAM/final/analysis/elec_gen_by_subsector_ccs_2050_S5.png")
+    plt.savefig(output_dir / "elec_gen_by_subsector_ccs_2050_S5.png")
     plt.close()
 
     # compute relative changes between S5 and S4
@@ -36,7 +40,7 @@ if __name__ == "__main__":
     plt.xlabel("State")
     plt.legend(title="Subsector and CCS", bbox_to_anchor=(1.05, 1), loc='upper left')
     plt.tight_layout()
-    plt.savefig("/scratch/network/mc7656/GCAM/final/analysis/elec_gen_relative_changes_by_subsector_ccs_2050_S5_vs_S4.png")
+    plt.savefig(output_dir / "elec_gen_relative_changes_by_subsector_ccs_2050_S5_vs_S4.png")
     plt.close()
 
 
@@ -64,7 +68,7 @@ if __name__ == "__main__":
             new_labels.append("Non-Renewable without CCS")
     plt.legend(new_labels, title="Renewable and CCS", bbox_to_anchor=(1.05, 1), loc='upper left')
     plt.tight_layout()
-    plt.savefig("/scratch/network/mc7656/GCAM/final/analysis/elec_gen_by_renewable_ccs_2050_S5.png")
+    plt.savefig(output_dir / "elec_gen_by_renewable_ccs_2050_S5.png")
     plt.close()
 
     elec_df_agg_changes = elec_df_S5_agg_pivot.subtract(elec_df_S4_agg_pivot, fill_value=0)
@@ -75,7 +79,7 @@ if __name__ == "__main__":
     plt.xlabel("State")
     plt.legend(new_labels, title="Renewable and CCS", bbox_to_anchor=(1.05, 1), loc='upper left')
     plt.tight_layout()
-    plt.savefig("/scratch/network/mc7656/GCAM/final/analysis/elec_gen_relative_changes_by_renewable_ccs_2050_S5_vs_S4.png")
+    plt.savefig(output_dir / "elec_gen_relative_changes_by_renewable_ccs_2050_S5_vs_S4.png")
 
 
     # finally, plot reductions in total generation from S4 to S5, as a percentage of S4 generation
@@ -89,5 +93,5 @@ if __name__ == "__main__":
     plt.ylabel("Relative Change (S5 - S4) / S4 Total Generation")
     plt.xlabel("State")
     plt.tight_layout()
-    plt.savefig("/scratch/network/mc7656/GCAM/final/analysis/elec_gen_relative_changes_total_2050_S5_vs_S4.png")
+    plt.savefig(output_dir / "elec_gen_relative_changes_total_2050_S5_vs_S4.png")
     plt.close()

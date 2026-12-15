@@ -2,6 +2,7 @@ from pathlib import Path
 import sys
 
 import pandas as pd
+import argparse
 
 
 ANALYSIS_DIR = Path(__file__).resolve().parents[2]
@@ -16,7 +17,7 @@ EXCLUDED_REGIONS = {"AK", "HI", "PR", "DC", "USA", ""}
 CARBON_TO_CO2 = 44 / 12
 
 
-def main():
+def main(output_dir):
     regions = [
         region for region in gcam_utilities.STATES_GROUP
         if region not in EXCLUDED_REGIONS
@@ -24,9 +25,7 @@ def main():
     if len(regions) != 48:
         raise ValueError(f"Expected 48 contiguous states, found {len(regions)} regions.")
 
-    conn = gcam_utilities.get_db_connection("8.2")
-    if conn is None:
-        raise ConnectionError("Could not connect to the GCAM v8.2 database.")
+    conn = gcam_utilities.get_db_connection()
 
     scenario_columns = {"S4": "Reference", "S5": "NZ", "S6": "NZ_LowCCS"}
     emissions = pd.DataFrame({"Year": YEARS})
@@ -34,9 +33,8 @@ def main():
         df = gcam_utilities.get_query_df(
             conn,
             "CO2 emissions by region",
-            scenarios=gcam_utilities.SCENARIO_CODE_SHORT[scenario_code],
+            scenarios=gcam_utilities.get_scenario_id(scenario_code),
             regions=regions,
-            version="8.2",
             query_file="co2_emissions.xml",
         )
         required_columns = {"Units", "region", "Year", "value"}
@@ -70,15 +68,18 @@ def main():
             emissions["Year"].map(totals).astype(float) * CARBON_TO_CO2
         )
 
-    output_path = (
-        Path(__file__).resolve().parents[1]
-        / "figures"
-        / "P5_co2_emissions_trajectory_2021_2050.csv"
-    )
-    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_dir.mkdir(parents=True, exist_ok=True)
+    output_path = output_dir / "P5_co2_emissions_trajectory_2021_2050.csv"
     emissions.to_csv(output_path, index=False)
     print(f"Saved {output_path}")
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--output-dir",
+        type=Path,
+        default=Path("data/gcam_outputs"),
+    )
+    args = parser.parse_args()
+    main(args.output_dir)

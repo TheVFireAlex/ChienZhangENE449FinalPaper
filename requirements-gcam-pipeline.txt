@@ -1,0 +1,4 @@
+-r requirements-reproduce.txt
+gcamreader
+geopandas
+shapely

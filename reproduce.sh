@@ -14,10 +14,8 @@ MATLAB_BIN="${MATLAB_BIN:-}"
 if [ -z "$MATLAB_BIN" ]; then
     if command -v matlab >/dev/null 2>&1; then
         MATLAB_BIN="matlab"
-    elif [ -x "/Applications/MATLAB_R2023b.app/bin/matlab" ]; then
-        MATLAB_BIN="/Applications/MATLAB_R2023b.app/bin/matlab"
     else
-        echo "ERROR: MATLAB not found on PATH or at /Applications/MATLAB_R2023b.app/bin/matlab." >&2
+        echo "ERROR: MATLAB not found on PATH." >&2
         echo "Set MATLAB_BIN=/path/to/matlab and re-run to regenerate figures." >&2
         exit 1
     fi

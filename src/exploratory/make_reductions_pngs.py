@@ -1,11 +1,10 @@
 import gcam_utilities
 import matplotlib.pyplot as plt
 import pandas as pd
+from pathlib import Path
 
 
 YEAR = 2050
-SCENARIO_S4 = gcam_utilities.SCENARIO_CODE_SHORT["S4"]
-SCENARIO_S5 = gcam_utilities.SCENARIO_CODE_SHORT["S5"]
 
 
 def _at_year(df, group_columns):
@@ -17,18 +16,20 @@ def _at_year(df, group_columns):
 
 
 if __name__ == "__main__":
-    conn = gcam_utilities.get_db_connection("8.2")
+    conn = gcam_utilities.get_db_connection()
+    scenario_s4 = gcam_utilities.get_scenario_id("S4")
+    scenario_s5 = gcam_utilities.get_scenario_id("S5")
 
     emissions_s4 = gcam_utilities.get_query_df(
         conn,
         "CO2 emissions by region",
-        scenarios=SCENARIO_S4,
+        scenarios=scenario_s4,
         regions=gcam_utilities.STATES_GROUP,
     )
     emissions_s5 = gcam_utilities.get_query_df(
         conn,
         "CO2 emissions by region",
-        scenarios=SCENARIO_S5,
+        scenarios=scenario_s5,
         regions=gcam_utilities.STATES_GROUP,
     )
     total_emissions = _at_year(emissions_s4, ["region"]).merge(
@@ -44,14 +45,14 @@ if __name__ == "__main__":
     generation_s4 = gcam_utilities.get_query_df(
         conn,
         "CO2 emissions by subsector (generation sectors only)",
-        scenarios=SCENARIO_S4,
+        scenarios=scenario_s4,
         regions=gcam_utilities.STATES_GROUP,
         query_file="custom_queries.xml",
     )
     generation_s5 = gcam_utilities.get_query_df(
         conn,
         "CO2 emissions by subsector (generation sectors only)",
-        scenarios=SCENARIO_S5,
+        scenarios=scenario_s5,
         regions=gcam_utilities.STATES_GROUP,
         query_file="custom_queries.xml",
     )
@@ -71,13 +72,13 @@ if __name__ == "__main__":
     sequestration_s4 = gcam_utilities.get_query_df(
         conn,
         "CO2 sequestration by tech",
-        scenarios=SCENARIO_S4,
+        scenarios=scenario_s4,
         regions=gcam_utilities.STATES_GROUP,
     )
     sequestration_s5 = gcam_utilities.get_query_df(
         conn,
         "CO2 sequestration by tech",
-        scenarios=SCENARIO_S5,
+        scenarios=scenario_s5,
         regions=gcam_utilities.STATES_GROUP,
     )
     sequestration_s4 = _at_year(sequestration_s4, ["region", "subsector"])
@@ -161,8 +162,7 @@ if __name__ == "__main__":
     plt.xlabel("State")
     plt.legend(title="Reduction category", bbox_to_anchor=(1.05, 1), loc="upper left")
     plt.tight_layout()
-    plt.savefig(
-        "/scratch/network/mc7656/GCAM/final/analysis/"
-        "co2_emissions_reductions_by_subsector_2050_S5_vs_S4.png"
-    )
+    output_dir = Path(__file__).resolve().parents[2] / "results" / "figures"
+    output_dir.mkdir(parents=True, exist_ok=True)
+    plt.savefig(output_dir / "co2_emissions_reductions_by_subsector_2050_S5_vs_S4.png")
     plt.close()

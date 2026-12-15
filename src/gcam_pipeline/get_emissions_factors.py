@@ -1,7 +1,23 @@
+import argparse
+import os
 import xml.etree.ElementTree as ET
+from pathlib import Path
 
-emissions_
 
-emissions_per_resource = "/scratch/network/mc7656/GCAM/final/analysis/elc_emissions_USA.xml"
+def main():
+    parser = argparse.ArgumentParser(description="Parse a GCAM emissions-per-resource XML file.")
+    parser.add_argument(
+        "xml_file",
+        nargs="?",
+        type=Path,
+        default=os.environ.get("GCAM_EMISSIONS_XML"),
+        help="XML path (or set GCAM_EMISSIONS_XML).",
+    )
+    args = parser.parse_args()
+    if args.xml_file is None:
+        parser.error("provide xml_file or set GCAM_EMISSIONS_XML")
+    ET.parse(args.xml_file)
 
-emissions_per_resource_tree = ET.parse(emissions_per_resource)
+
+if __name__ == "__main__":
+    main()

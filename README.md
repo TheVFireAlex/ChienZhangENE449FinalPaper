@@ -8,34 +8,38 @@ Replication package for the ENE 449 final paper analyzing U.S. power-sector air-
 ChienZhangENE449FinalPaper/
 ├── README.md
 ├── reproduce.sh             # End-to-end reproduction script (tables + figures)
+├── requirements-reproduce.txt
+├── requirements-gcam-pipeline.txt
 ├── data/
 │   ├── inputs/              # Emission factor tables, ISRM marginal values, plant locations, Census shapefiles
 │   └── gcam_outputs/        # Pre-computed GCAM-USA scenario outputs (S4, S5, S6) and CO2 trajectories
 ├── src/
 │   ├── sensitivity/         # Python scripts computing paper sensitivity tables (2050, 48 states)
 │   ├── figures/             # MATLAB scripts generating Figures P1–P6 (+ pipeline.gv)
-│   ├── gcam_pipeline/       # Upstream Snakemake / SLURM scripts for GCAM-USA & ISRM processing (HPC)
+│   ├── gcam_pipeline/       # Optional upstream GCAM-USA & ISRM data pipeline
 │   └── exploratory/         # Supporting diagnostic and state case-study plotting scripts
 └── results/
     ├── tables/              # Generated CSV tables and markdown verification summaries
     └── figures/             # Generated 300 DPI PNG figures (P1–P6) and figure text notes
 ```
 
-## Requirements
+## Requirements and installation
 
-- **Tables (`src/sensitivity/`)**: Python 3.9+ with `numpy` and `pandas`.
+- **Tables (`src/sensitivity/`)**: Python 3.10+ with `numpy` and `pandas`.
 - **Figures (`src/figures/`)**: MATLAB (tested on R2023b; standard toolboxes only — shapefiles are parsed directly).
-- **Upstream GCAM/ISRM pipeline (`src/gcam_pipeline/`, optional)**: Not required to reproduce paper results; `data/gcam_outputs/` already contains the processed plant- and state-level outputs from the Princeton Adroit HPC run. Re-running from raw GCAM databases requires `gcamreader`, `geopandas`, `shapely`, and Snakemake on an environment with the GCAM 8.2 output database.
+- **Upstream GCAM pipeline (`src/gcam_pipeline/`, optional)**: Not required to reproduce paper results; `data/gcam_outputs/` already contains processed plant- and state-level outputs. Running the complete pipeline requires `gcamreader`, `geopandas`, and `shapely`.
 
-## Quick Reproduction
-
-From the repository root:
+### Reproduce Figures
+Create and activate a virtual environment, then install dependencies:
 
 ```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-reproduce.txt
 ./reproduce.sh
 ```
-
 This runs the two Python sensitivity scripts followed by all six MATLAB figure scripts, populating `results/tables/` and `results/figures/`.
+The Python environment must be active or selected with `PYTHON_BIN`; MATLAB must be on `PATH` or selected with `MATLAB_BIN`.
 
 ### Step-by-Step Execution
 
@@ -56,6 +60,28 @@ This runs the two Python sensitivity scripts followed by all six MATLAB figure s
    make_p5_old_efs_trajectory
    make_p6_damage_comparison
    ```
+
+## Optional GCAM/ISRM pipeline
+
+Optionally, regenerate the data derived from GCAM-USA runs with the GCAM database pipeline:
+```bash
+python -m pip install -r requirements-gcam-pipeline.txt
+```
+
+Run the following from the project root. Run all three scenarios into the same GCAM database. `GCAM_DB_DIR` points to its `output` directory, which must contain both the database and `queries/`; `GCAM_DB_NAME` is the database name and has no default. Inputs and outputs use `data/inputs/` and `data/gcam_outputs/`.
+
+Set these five variables to the database location/name and the exact scenario identifiers shown in that database:
+
+```bash
+export GCAM_DB_DIR="/path/to/gcam/output"
+export GCAM_DB_NAME="your database name"
+export GCAM_SCENARIO_S4="exact scenario identifier for S4"
+export GCAM_SCENARIO_S5="exact scenario identifier for S5"
+export GCAM_SCENARIO_S6="exact scenario identifier for S6"
+./src/gcam_pipeline/run_pipeline.sh
+```
+
+The pipeline runs generation queries, aggregates generation and damages, prepares plant-level files, and writes the P5 CO2 trajectory. It requires the GCAM database and query files locally; it does not install GCAM itself.
 
 ## Figure & Output Mapping
 

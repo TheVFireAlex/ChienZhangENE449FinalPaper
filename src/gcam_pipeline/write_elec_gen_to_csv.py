@@ -1,10 +1,11 @@
 import gcam_utilities
+import argparse
 import pandas as pd
-import sys
+from pathlib import Path
 
 def get_elec_gen_by_state(scenario):
-    conn = gcam_utilities.get_db_connection(version="8.2")
-    df = gcam_utilities.get_query_df(conn, "elec gen by tech, state generation sectors v2", scenarios=scenario, regions=gcam_utilities.STATES_GROUP, print_df_info=False, version="8.2")
+    conn = gcam_utilities.get_db_connection()
+    df = gcam_utilities.get_query_df(conn, "elec gen by tech, state generation sectors v2", scenarios=scenario, regions=gcam_utilities.STATES_GROUP, print_df_info=False)
     return df
 
 def classify_tech_types(df):
@@ -48,16 +49,13 @@ def classify_tech_types(df):
 
 
 if __name__ == "__main__":
-    # scenario name
-    if len(sys.argv) != 2:
-        print("Usage: python script.py <scenario_name>")
-        sys.exit(1)
-    scenario_name = gcam_utilities.SCENARIO_CODE_SHORT.get(sys.argv[1], "Unknown scenario")
-    if scenario_name == "Unknown scenario":
-        print(f"Error: Unknown scenario '{sys.argv[1]}'. Please provide a valid scenario name.")
-        sys.exit(1)
+    parser = argparse.ArgumentParser()
+    parser.add_argument("scenario_code", choices=("S4", "S5", "S6"))
+    parser.add_argument("--output-dir", type=Path, default=Path("output"))
+    args = parser.parse_args()
 
-    df = get_elec_gen_by_state(scenario_name)
+    df = get_elec_gen_by_state(gcam_utilities.get_scenario_id(args.scenario_code))
     classify_tech_types(df)
-    df.to_csv(f"output/elec_gen_by_state_{sys.argv[1]}.csv", index=False)
+    args.output_dir.mkdir(parents=True, exist_ok=True)
+    df.to_csv(args.output_dir / f"elec_gen_by_state_{args.scenario_code}.csv", index=False)
     

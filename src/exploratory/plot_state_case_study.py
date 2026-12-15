@@ -37,7 +37,7 @@ def make_state_elec_profile(conn, state):
         scenario_code: gcam_utilities.get_query_df(
             conn,
             query,
-            scenarios=gcam_utilities.SCENARIO_CODE_SHORT[scenario_code],
+            scenarios=gcam_utilities.get_scenario_id(scenario_code),
             regions=[state],
         )
         for scenario_code in ("S5", "S6")
@@ -45,7 +45,7 @@ def make_state_elec_profile(conn, state):
     electricity_generation_df_S4 = gcam_utilities.get_query_df(
         conn,
         query,
-        scenarios=gcam_utilities.SCENARIO_CODE_SHORT["S4"],
+        scenarios=gcam_utilities.get_scenario_id("S4"),
         regions=[state],
     )
     fossil_fuels = set(fuel_order[:4])
@@ -205,7 +205,7 @@ def make_state_dac_profile(conn, state):
     fig, ax = plt.subplots(figsize=(10, 6))
 
     for scenario_code, scenario_label, color in scenarios:
-        scenario = gcam_utilities.SCENARIO_CODE_SHORT[scenario_code]
+        scenario = gcam_utilities.get_scenario_id(scenario_code)
         emissions_df = gcam_utilities.get_query_df(
             conn,
             "CO2 emissions by region",

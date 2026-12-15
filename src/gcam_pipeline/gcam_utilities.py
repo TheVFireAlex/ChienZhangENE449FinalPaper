@@ -1,5 +1,6 @@
 import gcamreader
 from pathlib import Path
+import os
 import pandas as pd
 import geopandas as gpd
 from shapely.geometry import Point, box
@@ -9,30 +10,43 @@ USA_GROUP = ["USA", "AK", "AL", "AR", "AZ", "CA", "CO", "CT", "DC", "DE", "FL",
 "MN", "MO", "MS", "MT", "NC", "ND", "NE", "NH", "NJ", "NM", "NV", "NY", "OH",
 "OK", "OR", "PA", "RI", "SC", "SD", "TN", "TX", "UT", "VA", "VT", "WA", "WI", "WV", "WY" ]
 STATES_GROUP = [state for state in USA_GROUP if state != "USA" and state != "DC"]  # all regions except USA and DC
-USA_SCENARIOS = ["usa_ref", "usa_NZ2050_ROW_BAU", "usa_NZ2050_ROW_BAU_LOW_CDR"]
-SCENARIO_CODE_SHORT = {
-    "S4": "GCAM-usa_ref 2026-24-11T20:38:11+19:00",
-    "S5": "GCAM-usa_NZ2050-ROW_BAU 2026-24-11T22:05:52+19:00",
-    "S6": "GCAM-usa_NZ2050-ROW_BAU_LOW_CDR 2026-24-11T23:55:50+19:00"
-}
 YEARS = [1990, 2005, 2010, 2015, 2021, 2025, 2030, 2035, 2040, 2045, 2050]
 SECTOR_TECH_COMBOS = [("Coal", "PC"), ("Coal", "IGCC"), ("Gas", "NGCC"), ("Biomass", "conv"), ("Biomass", "IGCC")]
-with open("/scratch/network/mc7656/GCAM/final/analysis/IMAP_CRS.prj") as f:
+
+INPUT_DIR = Path("data/inputs")
+ISRM_CRS_FILE = INPUT_DIR / "IMAP_CRS.prj"
+with ISRM_CRS_FILE.open() as f:
     ISRM_CRS = f.read()
 
-#update once 9.1 runs are done
-def get_db_connection(version = "8.2"):
-    gcam_dir = Path(f"/scratch/network/mc7656/GCAM/gcam-core-gcam-v{version}")
-    try:
-        return gcamreader.LocalDBConn(gcam_dir / "output", "database_basexdb_final")
-    except OSError:
-        print(f"WARNING: Database failed to initialize at {gcam_dir / 'output' / 'database_basexdb_final'}.")
+def get_scenario_id(scenario_code):
+    env_var = f"GCAM_SCENARIO_{scenario_code}"
+    scenario_id = os.environ.get(env_var)
+    if not scenario_id:
+        raise RuntimeError(
+            f"Set {env_var} to the exact scenario name in the GCAM database."
+        )
+    return scenario_id
 
+def get_db_connection():
+    db_dir = os.environ.get("GCAM_DB_DIR")
+    if not db_dir:
+        raise RuntimeError("Set GCAM_DB_DIR to the GCAM output directory.")
+    db_path = Path(db_dir)
+    if not db_path.is_dir():
+        raise FileNotFoundError(f"GCAM_DB_DIR does not exist: {db_path}")
+    db_name = os.environ.get("GCAM_DB_NAME")
+    if not db_name:
+        raise RuntimeError("Set GCAM_DB_NAME to the database name within GCAM_DB_DIR.")
+    return gcamreader.LocalDBConn(db_path, db_name)
 
-def get_query_df(conn, query_title, scenarios = None, regions = None, print_df_info=False, version = "8.2", query_file = "Main_queries.xml"):
-    # helper method for reading the db
-    gcam_dir = Path(f"/scratch/network/mc7656/GCAM/gcam-core-gcam-v{version}")
-    query_path = gcam_dir / f"output/queries/{query_file}"
+def get_query_df(conn, query_title, scenarios=None, regions=None, print_df_info=False, query_file="Main_queries.xml"):
+    db_dir = os.environ.get("GCAM_DB_DIR")
+    if not db_dir:
+        raise RuntimeError("Set GCAM_DB_DIR to the GCAM output directory.")
+    query_dir = Path(db_dir) / "queries"
+    query_path = query_dir / query_file
+    if not query_path.is_file():
+        raise FileNotFoundError(f"GCAM query file does not exist: {query_path}")
     queries = gcamreader.parse_batch_query(str(query_path))
     filter_matches = [q for q in queries if query_title == q.title]
     if len(filter_matches) == 0:
@@ -49,14 +63,14 @@ def get_query_df(conn, query_title, scenarios = None, regions = None, print_df_i
     return df
 
 def get_ccs_ef_df():
-    csv_path = Path(f"/scratch/network/mc7656/GCAM/final/analysis/A53.USA_elec_gen_CCS_EFs_water.csv")
+    csv_path = INPUT_DIR / "A53.USA_elec_gen_CCS_EFs_water.csv"
     ef_df = pd.read_csv(str(csv_path))
     # keep only the supplysector, stub.technology, Non.CO2, and NSPS_em_coeff columns
     ef_df = ef_df[['supplysector', 'stub.technology', 'Non.CO2', 'NSPS_em_coeff']]
     return ef_df
 
 def get_non_ccs_ef_df():
-    csv_path = Path(f"/scratch/network/mc7656/GCAM/final/analysis/A41.tech_coeff.csv")
+    csv_path = INPUT_DIR / "A41.tech_coeff.csv"
     ef_df = pd.read_csv(str(csv_path))
     ef_df = ef_df[ef_df['supplysector'] == 'electricity']
     # keep only the supplysector, stub.technology, Non.CO2, and NSPS_em_coeff columns
@@ -92,8 +106,7 @@ def get_ef(ccs_ef_df, non_ccs_ef_df, supplysector, technology, pollutant):
         return ef[pollutant_col].values[0]
 
 def get_grid_gdf():
-    
-    csv_path = Path(f"/scratch/network/mc7656/GCAM/final/analysis/marginal_values.csv")
+    csv_path = INPUT_DIR / "marginal_values.csv"
     grid_df = pd.read_csv(str(csv_path))
     grid_df = grid_df[['cell_ID', 'Location_N', 'Location_S', 'Location_E', 'Location_W']]
 

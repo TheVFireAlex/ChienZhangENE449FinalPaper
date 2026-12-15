@@ -23,10 +23,11 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-SCRIPT_DIR = Path(__file__).resolve().parent
-DEFAULT_SCENARIO_EFS = SCRIPT_DIR / "scenario_emission_factors_machine.csv"
-DEFAULT_YEAR_COOLING_EFS = SCRIPT_DIR / "cmp400_emission_factors_year_cooling.csv"
-DEFAULT_LEGACY_EFS = SCRIPT_DIR / "efs.csv"
+DEFAULT_INPUT_DIR = Path("data/inputs")
+DEFAULT_OUTPUT_DIR = Path("data/gcam_outputs")
+DEFAULT_SCENARIO_EFS = DEFAULT_INPUT_DIR / "scenario_emission_factors_machine.csv"
+DEFAULT_YEAR_COOLING_EFS = DEFAULT_INPUT_DIR / "cmp400_emission_factors_year_cooling.csv"
+DEFAULT_LEGACY_EFS = DEFAULT_INPUT_DIR / "efs.csv"
 
 POLLUTANTS = ("SO2", "NOx", "PM2.5", "NH3")
 NH3_OPTIONS = ("Koornneef", "McNeil_MEA", "McNeil_CESAR1", "IEAGHG")
@@ -350,14 +351,20 @@ class ScenarioEFs:
 
 
 def parse_args() -> argparse.Namespace:
-    """Parse CLI options while preserving Snakefile single-argument compatibility."""
+    """Parse CLI options while preserving one-argument scenario invocation."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("scenario_name")
     parser.add_argument(
         "--data-dir",
         type=Path,
-        default=Path("."),
-        help="Directory containing generators.csv, marginal_values.csv, and output/.",
+        default=DEFAULT_INPUT_DIR,
+        help="Directory containing generators.csv and marginal_values.csv.",
+    )
+    parser.add_argument(
+        "--output-dir",
+        type=Path,
+        default=DEFAULT_OUTPUT_DIR,
+        help="Directory for generated CSVs.",
     )
     parser.add_argument(
         "--ef-source",
@@ -698,7 +705,7 @@ def main() -> None:
     start_time = time.time()
     scenario_name = args.scenario_name
     data_dir = args.data_dir
-    output_dir = data_dir / "output"
+    output_dir = args.output_dir
     output_dir.mkdir(parents=True, exist_ok=True)
     figure_data_dir = output_dir / "figure_data"
     if args.export_figure_data:

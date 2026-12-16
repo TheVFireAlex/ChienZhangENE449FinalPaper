@@ -33,7 +33,7 @@ digraph G {
 
     // ---------- Databases (cylinders) ----------
     B [shape=cylinder, fillcolor="#e8f0fa", label="Generation shares\n(eGRID 2023)"];
-    F [shape=cylinder, fillcolor="#e8f0fa", label="Emission factors\n(Koorneef 2010,\nMcNeil 2026)"];
+    F [shape=cylinder, fillcolor="#e8f0fa", label="Emission factors\n(Koornneef 2010,\nMcNeil 2026)"];
     G [shape=cylinder, fillcolor="#e8f0fa", label="Gridded marginal\nhealth damages\n(ISRM)"];
 
     // ---------- Rank control ----------

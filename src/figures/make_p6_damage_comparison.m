@@ -129,15 +129,15 @@ function make_p6_damage_comparison()
         'LineWidth', 1.6);
     hLowCcsCmp = plot(ax1, years, nzlowccsCmpTotal, ':', 'Color', colTeal, ...
         'LineWidth', 1.6);
-    set(ax1, 'XTick', years, 'FontSize', 8.5, 'Box', 'off', 'TickDir', 'out');
-    xlim(ax1, [2021, 2065]);
+    set(ax1, 'XTick', years, 'FontSize', 10.0, 'Box', 'off', 'TickDir', 'out');
+    xlim(ax1, [2021, 2067]);
     ylim(ax1, [0, 20]);
     yticks(ax1, 0:5:20);
-    xlabel(ax1, 'Year', 'FontSize', 10, 'FontWeight', 'normal');
+    xlabel(ax1, 'Year', 'FontSize', 11.0, 'FontWeight', 'normal');
     ylabel(ax1, sprintf('National Annual Health Damages\n(2011 US$ Billion / yr)'), ...
-        'FontSize', 9.5, 'FontWeight', 'normal');
+        'FontSize', 11.0, 'FontWeight', 'normal');
     panelTitleA = title(ax1, 'A. National Damage Trajectories', ...
-        'FontSize', 11, 'FontWeight', 'normal', 'Color', colDark);
+        'FontSize', 12.0, 'FontWeight', 'bold', 'Color', colDark);
     panelTitleA.Units = 'normalized';
     panelTitleA.Position = [0.5, 1.08, 0];
     grid(ax1, 'on');
@@ -149,7 +149,7 @@ function make_p6_damage_comparison()
         [hReferenceMedian, hNzMedian, hNzCmp, hLowCcsMedian, hLowCcsCmp], ...
         {'Reference / Updated', 'NZ / Updated', 'NZ / CMP-400', ...
         'NZ-LowCCS / Updated', 'NZ-LowCCS / CMP-400'}, ...
-        'Location', 'northeast', 'Box', 'off', 'FontSize', 7.2);
+        'Location', 'northeast', 'Box', 'off', 'FontSize', 9.0);
 
     labelX = 2050.8;
     if round(medianTotals(3, end), 2) == round(nzlowccsCmpTotal(end), 2)
@@ -173,7 +173,7 @@ function make_p6_damage_comparison()
         text(ax1, labelX, endLabels(i, 2), ...
             sprintf('$%.2fB/yr', endLabels(i, 1)), ...
             'HorizontalAlignment', 'left', 'VerticalAlignment', 'middle', ...
-            'FontSize', 8, 'FontWeight', 'normal', 'Color', colDark);
+            'FontSize', 9.5, 'FontWeight', 'normal', 'Color', colDark);
     end
 
     % Panel B: 2050 pollutant-by-pollutant bridge from NZ / Legacy to NZ / Updated
@@ -188,8 +188,8 @@ function make_p6_damage_comparison()
 
     patch(ax2, [x(1)-barWidth/2, x(1)+barWidth/2, x(1)+barWidth/2, x(1)-barWidth/2], ...
         [0, 0, startTotal, startTotal], colReference, 'EdgeColor', 'w', 'LineWidth', 0.7);
-    text(ax2, x(1), startTotal + 0.6, sprintf('$%.2fB', startTotal), ...
-        'HorizontalAlignment', 'center', 'FontSize', 8.3, ...
+    text(ax2, x(1), startTotal + 0.65, sprintf('$%.2fB', startTotal), ...
+        'HorizontalAlignment', 'center', 'FontSize', 9.8, ...
         'FontWeight', 'normal', 'Color', colDark);
 
     cumulative = startTotal;
@@ -206,9 +206,9 @@ function make_p6_damage_comparison()
             x(pi+1)+barWidth/2, x(pi+1)-barWidth/2], ...
             [lower, lower, upper, upper], bridgeColors(pi, :), ...
             'EdgeColor', 'w', 'LineWidth', 0.7);
-        textY = upper + 0.6;
+        textY = upper + 0.65;
         text(ax2, x(pi+1), textY, sprintf('%+.2f', pollutantDeltas(pi)), ...
-            'HorizontalAlignment', 'center', 'FontSize', 8.3, ...
+            'HorizontalAlignment', 'center', 'FontSize', 9.8, ...
             'FontWeight', 'normal', 'Color', colDark);
         cumulative = nextCumulative;
     end
@@ -217,20 +217,20 @@ function make_p6_damage_comparison()
         '-', 'Color', [0.55, 0.58, 0.64], 'LineWidth', 0.8);
     patch(ax2, [x(6)-barWidth/2, x(6)+barWidth/2, x(6)+barWidth/2, x(6)-barWidth/2], ...
         [0, 0, endTotal, endTotal], colDark, 'EdgeColor', 'w', 'LineWidth', 0.7);
-    text(ax2, x(6), endTotal + 0.6, sprintf('$%.2fB', endTotal), ...
-        'HorizontalAlignment', 'center', 'FontSize', 8.3, ...
+    text(ax2, x(6), endTotal + 0.65, sprintf('$%.2fB', endTotal), ...
+        'HorizontalAlignment', 'center', 'FontSize', 9.8, ...
         'FontWeight', 'normal', 'Color', colDark);
 
     set(ax2, 'XTick', x, ...
         'XTickLabel', {'NZ / Legacy', 'SO_2', 'NO_x', 'PM_{2.5}', 'NH_3', 'NZ / Updated'}, ...
-        'TickLabelInterpreter', 'tex', 'FontSize', 8.5, 'Box', 'off', 'TickDir', 'out');
+        'TickLabelInterpreter', 'tex', 'FontSize', 10.0, 'Box', 'off', 'TickDir', 'out');
     xlim(ax2, [0.45, 6.55]);
     ylim(ax2, [0, 20]);
     yticks(ax2, 0:5:20);
     ylabel(ax2, sprintf('2050 National Annual Damages\n(2011 US$ Billion / yr)'), ...
-        'FontSize', 9.5, 'FontWeight', 'normal');
+        'FontSize', 11.0, 'FontWeight', 'normal');
     panelTitleB = title(ax2, 'B. 2050 Change by Pollutant: NZ / Legacy to NZ / Updated', ...
-        'FontSize', 11, 'FontWeight', 'normal', 'Color', colDark);
+        'FontSize', 12.0, 'FontWeight', 'bold', 'Color', colDark);
     panelTitleB.Units = 'normalized';
     panelTitleB.Position = [0.5, 1.08, 0];
     grid(ax2, 'on');
@@ -239,7 +239,7 @@ function make_p6_damage_comparison()
     ax2.XGrid = 'off';
 
     sgtitle(fig, 'National Health Damages Across Scenarios', ...
-        'FontSize', 12.5, 'FontWeight', 'bold', 'Color', colDark);
+        'FontSize', 13.5, 'FontWeight', 'bold', 'Color', colDark);
 
     scale_figure_fonts(fig);
     exportgraphics(fig, outPng, 'Resolution', 300);

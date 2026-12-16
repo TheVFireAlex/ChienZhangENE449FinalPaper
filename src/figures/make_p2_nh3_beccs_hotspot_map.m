@@ -143,7 +143,7 @@ function make_p2_nh3_beccs_hotspot_map()
     daspect(ax, [1, cosd(38), 1]);
     xlabel(ax, 'Longitude (°E)', 'FontSize', 11.0, 'FontWeight', 'bold');
     ylabel(ax, 'Latitude (°N)', 'FontSize', 11.0, 'FontWeight', 'bold');
-    title(ax, 'A. 2050 Plant-Level NH_3 Damages (NZ, MEA Median)', ...
+    title(ax, 'A. 2050 Plant-Level NH_3 Damages (NZ, Updated)', ...
         'FontSize', 12.2, 'FontWeight', 'bold', 'Color', colDark);
     set(ax, 'Box', 'on', 'FontSize', 10.0, 'TickDir', 'out');
 
